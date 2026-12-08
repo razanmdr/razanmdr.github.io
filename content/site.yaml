@@ -144,13 +144,13 @@ experience:
 
 skills:
   - group: "KI & Machine Learning"
-    items: ["Python", "PyTorch", "TensorFlow/Keras", "scikit-learn", "LLM Function Calling", "RAG", "ChromaDB", "Gemini API", "Claude API", "NannyML"]
+    items: ["Python", "PyTorch", "TensorFlow/Keras", "scikit-learn", "LLM Function Calling", "RAG", "ChromaDB", "Gemini API", "Claude API", "Ollama", "pgvector", "NannyML"]
   - group: "Data Engineering & BI"
     items: ["SQL", "PySpark", "pandas", "dbt", "Snowflake", "MongoDB", "ETL", "Tableau", "SAP S/4HANA", "ABAP CDS", "SAP Analytics Cloud"]
   - group: "Qualität & Automatisierung"
-    items: ["ISTQB", "Testplanung", "Playwright", "Selenium", "Cypress", "Azure DevOps", "CI/CD", "Jira", "Confluence"]
+    items: ["ISTQB", "Testplanung", "Playwright", "pytest", "Selenium", "Cypress", "Azure DevOps", "CI/CD", "Jira", "Confluence"]
   - group: "Anwendungsentwicklung"
-    items: ["JavaScript/TypeScript", "React", "Node.js", ".NET/C#", "Streamlit", "n8n"]
+    items: ["JavaScript/TypeScript", "React", "Node.js", "FastAPI", "Docker", ".NET/C#", "Streamlit", "n8n"]
   - group: "E-Commerce-Systeme"
     items: ["Magento 2", "Shopify", "Odoo"]
 

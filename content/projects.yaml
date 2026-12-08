@@ -36,6 +36,29 @@
       }
     example_note: "Beispiel eines deutsch lokalisierten Tool-Schemas (illustrativ). Erwarteter Aufruf für „Zeig mir Laufschuhe unter 100 €“: search_products(category=\"running_shoes\", max_price=100)."
     status: "Laufende Masterarbeit an der EAH Jena, betreut von Prof. Dr. Marek Opuszko; Abschluss voraussichtlich 03/2027."
+
+- slug: knowledge-assistant
+  visual: image
+  visual_image: {photo: true, note: "Screenshot der laufenden App · Antwort eines lokalen Modells", src: "static/img/knowledge-assistant.webp", alt: "Knowledge Assistant beantwortet eine Frage zur Wareneingangsprüfung mit nummerierten Quellen"}
+  title: "Knowledge Assistant – interner RAG-Chatbot, komplett lokal"
+  category: ai
+  featured: true
+  badge: "Self-hosted · Open Source"
+  summary: >-
+    Beantwortet Fragen zu internen Dokumenten (PDF, Markdown, Text) auf Deutsch
+    und Englisch und nennt die Quelle mit Seitenzahl. Läuft mit Open-Source-Modellen
+    vollständig lokal, es verlassen keine Daten das Haus.
+  metric: {value: "33", label: "automatisierte Tests (pytest, Playwright E2E) in der CI-Pipeline"}
+  flow: ["Dokumente", "Chunking", "Embeddings (Ollama)", "pgvector", "LLM (Qwen 2.5)", "Antwort + Quellen"]
+  tags: ["RAG", "FastAPI", "React", "Ollama", "pgvector", "Docker", "Playwright"]
+  links:
+    - {label: "Code", url: "https://github.com/razanmdr/knowledge-assistant"}
+  case:
+    context: "Unternehmen wollen Wissen aus Handbüchern, Datenblättern und Prozessbeschreibungen per Chat zugänglich machen, dürfen interne Daten aber nicht an öffentliche KI-Dienste geben."
+    approach: "Dokumente werden seitenweise eingelesen, in überlappende Abschnitte geteilt und mit nomic-embed-text in PostgreSQL/pgvector gespeichert. Bei einer Frage holt die FastAPI-Anwendung die ähnlichsten Abschnitte und übergibt sie an ein lokales Qwen-2.5-Modell über Ollama. Der Prompt erlaubt nur Antworten aus dem Kontext; findet das Modell nichts, sagt es das, statt zu raten. Abschnitte mit zu geringer Ähnlichkeit werden verworfen. React-Oberfläche mit Chat-Verlauf, Dokumentliste und aufklappbaren Quellen; alles läuft mit Docker Compose."
+    outcome: "Backend-Tests mit einem deterministischen Fake-LLM (Retrieval, Prompt-Aufbau, Fehlerfälle, Spracherkennung), ein Integrationstest gegen echtes pgvector und Playwright-E2E-Tests mit gemockter API. GitHub Actions führt alle Tests und den Docker-Build bei jedem Push aus."
+    status: "Demo-Projekt mit Beispieldokumenten eines fiktiven Unternehmens. Nächste Schritte: Streaming-Antworten, hybride Suche (BM25 + Vektoren) und ein Evaluationsset zur Messung der Antwortqualität."
+
 - slug: jenoptik-liefermonitor
   visual: dashboard
   title: "Echtzeit-Liefermonitor bei JENOPTIK"
