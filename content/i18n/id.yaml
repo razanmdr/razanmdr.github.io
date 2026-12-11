@@ -1,0 +1,346 @@
+# Lapisan Bahasa Indonesia untuk content/site.yaml dan content/projects.yaml.
+# Hanya kolom yang diterjemahkan yang dicantumkan; sisanya diambil dari file bahasa Jerman.
+# Daftar objek (experience, skills, lab …) dicocokkan berdasarkan urutan, proyek berdasarkan slug.
+
+categories:
+  de: "Data Engineering & BI"
+  da: "Analitik Data"
+  ml: "Machine Learning"
+  ai: "AI & LLM"
+  ecom: "E-Commerce & Digitalisasi"
+
+site:
+  person:
+    status: "Siap kerja penuh waktu sekarang · tesis S2 berjalan paralel hingga 03/2027"
+    open_to: "Terbuka untuk posisi data, AI, dan QA"
+    tagline: "Data, agen AI, dan software yang bisa diandalkan."
+    intro: >-
+      Saya membangun aplikasi berbasis data, mengotomatiskan pengujian software, dan
+      dalam tesis S2 saya meneliti seberapa andal sistem AI bekerja dalam praktik. Di
+      JENOPTIK saya membangun monitor pengiriman real-time di SAP S/4HANA, di Siemens
+      Energy dan NT AG saya mengotomatiskan pengujian.
+    focus: ["Evaluasi AI & LLM", "Data & BI", "Quality engineering"]
+    degree_note: "M.Sc. E-Commerce (Data/AI), EAH Jena · lulus 03/2027"
+
+  stats:
+    - {label: "repo publik"}
+    - {label: "proyek di portofolio"}
+    - {label: "customer journey diuji (perbankan)"}
+    - {label: "unit test di playground"}
+
+  experience:
+    - period: "02.2026 – sekarang"
+      role: "Software developer (freelance)"
+      company: "Wiraswasta"
+      short: "Freelance"
+      story: >-
+        Sejak Februari 2026 saya mengembangkan solusi SaaS untuk usaha kecil dan
+        menengah sebagai freelancer, mulai dari konsep dan implementasi hingga
+        pengoperasian aplikasi web. Selain itu saya memberi konsultasi kepada
+        perusahaan tersebut soal digitalisasi, data, dan pemanfaatan AI.
+    - role: "Working student software testing (fokus otomatisasi pengujian)"
+      story: >-
+        Selama dua belas bulan saya memimpin otomatisasi pengujian untuk aplikasi
+        perbankan di NT AG. Saya merancang skenario uji untuk lebih dari 50 customer
+        journey dan mengubahnya menjadi pengujian end-to-end otomatis dengan
+        Playwright dan TypeScript. Pengujian berjalan di pipeline CI/CD; pengujian
+        fungsional manual saya pakai di bagian yang tidak masuk akal untuk
+        diotomatiskan, lalu hasilnya saya rangkum dalam laporan kualitas.
+    - role: "Working student data science (skripsi S1)"
+      story: >-
+        Dalam empat bulan, sebagai skripsi S1, saya membangun monitor pengiriman
+        real-time untuk tim SCM Logistics & Processes. Datanya diambil langsung dari
+        SAP S/4HANA lewat ABAP CDS views, dan dashboard di SAP Analytics Cloud
+        menampilkan status pengiriman secara live, bukan lewat laporan batch.
+        Terakhir, saya menjalankan uji performa dan uji beban serta melatih para
+        pengguna.
+    - role: "Working student pengujian software & aplikasi"
+      story: >-
+        Selama delapan bulan saya menguji aplikasi di lebih dari 50 perangkat iOS dan
+        memeriksa kartu login berbasis RFID. Saya juga membantu integrasi MDM dengan
+        Intune dan Azure AD serta menyusun dokumentasi teknisnya.
+    - role: "Working student pengembangan software & quality assurance"
+      area: "Pemeliharaan, aplikasi produksi dan perawatan"
+      story: >-
+        Selama 15 bulan saya menguji aplikasi produksi dan perawatan secara
+        fungsional dan non-fungsional, termasuk di laptop dan iPad. Kasus uji yang
+        berulang saya otomatiskan dengan Selenium, dan saya membuat aplikasi .NET yang
+        mengotomatiskan proses pengujian dan support yang berulang.
+    - role: "Software developer (magang)"
+      area: "Riset dan pengembangan"
+      story: >-
+        Selama magang tujuh bulan di divisi riset dan pengembangan, saya ikut
+        mengembangkan smart camera yang membaca ID kontainer dengan OCR, sekaligus
+        mengujinya. Selain itu saya mengembangkan aplikasi web dan mobile.
+    - role: "Validasi data (freelance)"
+      summary: "Mengumpulkan data untuk pelatihan AI dan memeriksa apakah gambar di sistem sesuai dengan deskripsinya dalam bahasa Inggris dan Jerman."
+    - role: "Quality assurance software (freelance)"
+      summary: "Kerja liburan: menguji e-scooter di lapangan dengan pengujian end-to-end aplikasinya, dari scan QR dan pembayaran hingga mengakhiri perjalanan, pada banyak scooter."
+
+  skills:
+    - group: "AI & machine learning"
+    - group: "Data engineering & BI"
+    - group: "Kualitas & otomatisasi"
+      items: ["ISTQB", "Perencanaan pengujian", "Playwright", "pytest", "Selenium", "Cypress", "Azure DevOps", "CI/CD", "Jira", "Confluence"]
+    - group: "Pengembangan aplikasi"
+    - group: "Sistem e-commerce"
+
+  interests: ["evaluasi LLM", "agen AI", "sistem rekomendasi"]
+
+  education:
+    - {degree: "M.Sc. E-Commerce, konsentrasi Data/AI", period: "hingga 03/2027"}
+    - {degree: "B.Sc. Business Engineering (E-Commerce)", period: "lulus 2024"}
+
+  languages: ["Bahasa Jerman (C1)", "Bahasa Inggris (C1)", "Bahasa Indonesia (bahasa ibu)"]
+
+  study_note: >-
+    Di antara dan di samping posisi-posisi ini: kuliah penuh waktu di
+    Ernst-Abbe-Hochschule Jena, B.Sc. Business Engineering (E-Commerce) hingga 2024,
+    lalu M.Sc. E-Commerce dengan konsentrasi Data/AI.
+
+  lab:
+    - title: "Talking Label – demo langsung"
+      desc: "Info produk dibacakan dalam empat bahasa, pertanyaan lewat mikrofon. Paling enak dibuka di HP."
+    - title: "Snake – Python di browser"
+      desc: "1–2 pemain. Logika game dalam Python, berjalan langsung di browser lewat Pyodide. 12 unit test."
+    - title: "Aturan catur"
+      desc: "Bidak berbasis OOP dan rantai validasi langkah, dengan mode uji di browser. 23 unit test."
+
+projects:
+  masterarbeit-function-calling:
+    title: "Function calling pada agen LLM di e-commerce"
+    badge: "Tesis S2 · 03/2027"
+    summary: >-
+      Seberapa andal agen LLM memilih tool yang tepat dan mengambil parameter yang
+      benar? Benchmark dengan 100 kasus uji: model API melawan model open-weight lokal,
+      dengan skema dan pertanyaan dalam bahasa Inggris dan Jerman.
+    metric: {label: "kasus uji dalam benchmark"}
+    flow: ["Kasus uji (DE/EN)", "Skema tool", "LLM API & lokal", "Pemilihan tool & parameter", "Evaluasi"]
+    tags: ["Evaluasi LLM", "Function calling", "Lokalisasi skema"]
+    case:
+      context: "Agen LLM di e-commerce harus memanggil tool dengan andal – misalnya pencarian produk, retur, atau cek pesanan. Di Jerman pelanggan bertanya dalam bahasa Jerman, padahal definisi tool (nama fungsi, deskripsi, parameter) biasanya ditulis dalam bahasa Inggris."
+      question: "Bagaimana bahasa pertanyaan pengguna dan bahasa skema tool memengaruhi pemilihan tool dan pengambilan parameter – dan apakah menerjemahkan deskripsi tool (lokalisasi skema) membantu?"
+      approach: "Desain 2×2: pertanyaan pengguna dalam bahasa Jerman atau Inggris × skema tool dalam bahasa Jerman atau Inggris, ditambah lokalisasi skema sebagai intervensi. Benchmark dengan 100 kasus uji dari beberapa kategori (antara lain query database, retur, dan informasi produk). Model API dibandingkan dengan model open-weight yang dijalankan secara lokal. Yang diukur adalah ketepatan pemilihan tool dan kebenaran parameter yang diambil."
+      example_note: "Contoh skema tool yang dilokalkan ke bahasa Jerman (ilustrasi). Pemanggilan yang diharapkan untuk „Zeig mir Laufschuhe unter 100 €“ (“Tunjukkan sepatu lari di bawah 100 €”): search_products(category=\"running_shoes\", max_price=100)."
+      status: "Tesis S2 yang sedang berjalan di EAH Jena, dibimbing oleh Prof. Dr. Marek Opuszko; perkiraan selesai 03/2027."
+
+  knowledge-assistant:
+    visual_image: {note: "Screenshot aplikasi yang sedang berjalan · jawaban dari model lokal", alt: "Knowledge Assistant menjawab pertanyaan tentang pemeriksaan barang masuk dengan sumber bernomor"}
+    title: "Knowledge Assistant – chatbot RAG internal dan pembuat laporan, sepenuhnya lokal"
+    summary: >-
+      Menjawab pertanyaan tentang dokumen internal lengkap dengan sumber dan halaman,
+      bisa membaca hasil scan dan grafik, serta membuat laporan manajemen dari file
+      Excel dan PDF. Akses berbasis peran, model open source, semuanya berjalan lokal.
+    metric: {label: "pengujian otomatis (pytest, Playwright E2E) di pipeline CI"}
+    flow: ["Dokumen, scan, Excel", "OCR + vision", "Embeddings (Ollama)", "pgvector dengan filter peran", "LLM (Qwen 2.5)", "Jawaban atau laporan"]
+    case:
+      context: "Perusahaan ingin pengetahuan dari manual, datasheet, dan deskripsi proses bisa diakses lewat chat, tapi data internal tidak boleh dikirim ke layanan AI publik. Ditambah lagi ada dokumen hasil scan, grafik, dan angka bulanan tiap divisi dalam Excel."
+      approach: "Dokumen dibaca per halaman. Halaman hasil scan dibaca dengan Tesseract OCR, dan grafik di dalam PDF dijelaskan oleh model vision lokal (Qwen 2.5 VL). Potongan teks disimpan dengan nomic-embed-text di PostgreSQL/pgvector bersama grup aksesnya: dokumen HR hanya terlihat oleh HR, dan penyaringannya dilakukan langsung di database. Jawaban hanya diambil dari konteks yang ditemukan; kalau model tidak menemukan apa-apa, ia mengatakannya. Untuk laporan, pandas menghitung total, perubahan, dan pencapaian target dari file Excel, PDF panjang diringkas bertahap, dan model hanya menulis teksnya."
+      outcome: "Pemeriksaan angka menandai setiap angka di teks laporan yang tidak ada di data sumber. 66 pengujian backend dengan LLM tiruan yang deterministik (retrieval, hak akses, alur OCR, angka laporan), pengujian integrasi dengan OCR dan pgvector sungguhan, serta 18 pengujian E2E Playwright; GitHub Actions menjalankan semuanya beserta build Docker di setiap push."
+      status: "Proyek demo dengan data contoh dari perusahaan fiktif; pemilihan pengguna menggantikan SSO. Langkah berikutnya: jawaban streaming, pencarian hibrida (BM25 + vektor), dan set evaluasi untuk mengukur kualitas jawaban."
+
+  jenoptik-liefermonitor:
+    title: "Monitor pengiriman real-time di JENOPTIK"
+    badge: "Skripsi S1 · internal"
+    summary: >-
+      Pemantauan live logistik pengiriman: ABAP CDS views di SAP S/4HANA sebagai
+      sumber data, dashboard live di SAP Analytics Cloud.
+    metric: {label: "status pengiriman langsung dari S/4HANA, bukan laporan batch"}
+    flow: ["SAP S/4HANA", "ABAP CDS views", "Koneksi live", "SAP Analytics Cloud", "Tim logistik"]
+    case:
+      context: "Skripsi S1 di perusahaan. Tujuannya tampilan live status pengiriman."
+      approach: "Model data dengan ABAP CDS views langsung di S/4HANA, dashboard live di SAP Analytics Cloud, ditambah uji performa dan uji beban."
+      outcome: "Monitor pengiriman real-time beserta pelatihan untuk pengguna."
+      status: "Proyek internal; kode dan data tidak publik."
+
+  fraud-detection-monitor:
+    summary: >-
+      Memantau model deteksi penipuan di produksi. NannyML (CBPE) memperkirakan
+      performa model sebelum label sebenarnya tersedia.
+    metric: {value: "94,36%", label: "akurasi referensi yang dipakai CBPE untuk memperkirakan performa produksi tanpa label"}
+    flow: ["Data referensi", "Model", "Data produksi", "NannyML CBPE", "Perkiraan performa"]
+    case:
+      context: "Dalam deteksi penipuan, label sebenarnya sering baru datang berminggu-minggu kemudian. Sampai saat itu tidak jelas apakah model masih bekerja dengan baik."
+      approach: "NannyML dengan confidence-based performance estimation (CBPE) untuk memperkirakan performa tanpa label dan mendeteksi penurunan sejak dini."
+      outcome: "Akurasi baseline 94,36% sebagai acuan pemantauan."
+
+  financebot-rag:
+    title: "FinanceBot – RAG untuk dokumen keuangan"
+    summary: "Menjawab pertanyaan tentang dokumen PDF, CSV, dan Excel dengan retrieval-augmented generation."
+    metric: {label: "format file: PDF, CSV, Excel"}
+    flow: ["Dokumen", "Parsing", "Embeddings", "ChromaDB", "Gemini", "Jawaban"]
+    case:
+      context: "Data keuangan tersebar di PDF, CSV, dan file Excel. Jawaban harus bersumber dari dokumen tersebut."
+      approach: "Dokumen di-parse, disimpan sebagai embedding di ChromaDB, lalu diberikan ke Gemini sebagai konteks setiap kali ada pertanyaan."
+
+  sentiment-analysis:
+    title: "Analisis sentimen data media sosial"
+    summary: >-
+      Mengklasifikasikan tweet tentang debat GOP sebagai negatif, netral, atau positif.
+      Prapemrosesan teks, TF-IDF, dan perbandingan lima model ML.
+    metric: {value: "70%", label: "akurasi (SVM, terbaik dari 5 model)"}
+    flow: ["Tweet", "Pembersihan", "TF-IDF", "5 model", "Perbandingan"]
+    case:
+      context: "Tweet tentang debat GOP, tiga kelas: negatif, netral, positif. Data uji berisi 2.775 tweet, sekitar 62% di antaranya negatif."
+      approach: "Case folding, penghapusan stopword, tanda baca, angka, dan karakter non-ASCII, lalu TF-IDF. Model yang dibandingkan: SVM, naive Bayes, decision tree, random forest, dan multi-layer perceptron."
+      outcome: "SVM mencapai akurasi tertinggi, 70%, sedikit di atas random forest (69%). Kelas netral dan positif jauh lebih sulit dikenali karena ketidakseimbangan kelas; naive Bayes hampir selalu memprediksi 'negatif'."
+
+  bank-debt-recovery:
+    visual_image: {alt: "Pembayaran aktual vs. yang diharapkan di sekitar ambang 1.000 $ (output notebook)"}
+    title: "Apakah strategi penagihan yang lebih mahal sepadan?"
+    summary: >-
+      Regression discontinuity pada 1.882 rekening bank: apakah strategi penagihan yang
+      lebih intensif mulai dari perkiraan pembayaran 1.000 $ menghasilkan lebih dari biayanya?
+    metric: {value: "+278 $", label: "tambahan pembayaran per nasabah (p < 0,001)"}
+    flow: ["Ambang 1.000 $", "Uji keseimbangan", "OLS + indikator", "Uji ketahanan"]
+    case:
+      context: "Mulai dari perkiraan pembayaran 1.000 $, sebuah bank memakai strategi penagihan yang lebih intensif dengan biaya tambahan 50 $ per nasabah."
+      question: "Apakah lonjakan pembayaran aktual di ambang tersebut lebih besar daripada biaya tambahannya?"
+      approach: "Perbandingan nasabah tepat di bawah dan di atas ambang (900–1.100 $, 183 nasabah): uji Kruskal-Wallis untuk usia, uji chi-kuadrat untuk jenis kelamin. Lalu regresi OLS dengan indikator ≥ 1.000 $ dan uji ketahanan dengan jendela yang lebih sempit (950–1.050 $)."
+      outcome: "Usia (p = 0,063) dan jenis kelamin (p = 0,54) tidak berbeda signifikan, jadi kedua kelompok sebanding. Strategi yang lebih mahal menghasilkan +278 $ per nasabah (p < 0,001), +287 $ di jendela yang lebih sempit (p = 0,012) – jauh di atas biaya tambahan 50 $."
+
+  shopbot:
+    illustration:
+      lines: [[user, "Sepatu lari di bawah 80 €?"], [bot, "3 hasil – diurutkan menurut rating"], [user, "Tampilkan penjualan per negara"]]
+    title: "ShopBot – asisten belanja AI"
+    summary: "Asisten percakapan dengan pencarian produk dan dashboard analitik, berbasis dataset UCI Online Retail."
+
+  retail-pipeline:
+    summary: "Pipeline end-to-end untuk data penjualan Walmart."
+    flow: ["Data mentah", "Extract", "Transform", "Load"]
+
+  energy-etl:
+    title: "Pipeline ETL untuk data energi"
+    summary: "Data pasar listrik dari U.S. Department of Energy, dari CSV dan JSON bersarang."
+
+  pyspark-orders:
+    title: "Membersihkan data pesanan dengan PySpark"
+    summary: "Pembersihan dataset pesanan e-commerce dengan PySpark."
+
+  dbt-bank-marketing:
+    title: "Pemodelan data kampanye"
+    summary: "Transformasi dan pembersihan data kampanye pemasaran bank."
+
+  london-travel:
+    summary: "Analisis data Transport for London selama dua belas tahun."
+
+  ticket-classifier:
+    summary: "Klasifikator teks CNN yang dilatih dari nol untuk lima kategori layanan keuangan."
+    metric: {value: "75,6%", label: "akurasi"}
+
+  retail-customer-analytics:
+    visual_image: {alt: "Porsi pelanggan yang naik, stabil, dan turun (output analisis)"}
+    title: "Analitik pelanggan ritel: siapa yang tumbuh, siapa yang pergi, apakah kampanye berhasil?"
+    summary: >-
+      1,47 juta transaksi dari 2.469 rumah tangga (Dunnhumby/84.51° Complete Journey):
+      segmentasi menjadi pelanggan yang naik, stabil, dan turun, efek kampanye
+      dibandingkan kelompok kontrol, serta pengaruh pendapatan dan anak.
+    metric: {value: "+44%", label: "belanja tahunan dengan pendapatan > 75K vs. < 35K (p < 0,001)"}
+    flow: ["1,47 juta transaksi", "Segmentasi H1 vs. H2", "DiD kampanye", "Uji t Welch", "Rekomendasi"]
+    tags: ["pandas", "Difference-in-differences", "Segmentasi", "SciPy"]
+    case:
+      context: "Sebuah peritel bahan makanan dengan pertumbuhan yang stagnan punya data transaksi, demografi, dan kampanye, tapi hampir tidak memanfaatkannya. Konsep dikembangkan bersama Timur Manuev dan Mohamed Saci Hameurreras di mata kuliah Customer Experience (Prof. Dr. Marek Opuszko); analisisnya kemudian saya kerjakan sendiri."
+      approach: "Segmentasi 1.684 rumah tangga yang aktif terus-menerus berdasarkan perubahan belanja semester 2 vs. semester 1 (±10%). Efek 19 kampanye (tipe A/B/C) diukur dengan difference-in-differences terhadap rumah tangga yang tidak disasar. Kelompok pendapatan dan anak dibandingkan dengan uji t Welch dan porsi keranjang belanja."
+      outcome: "Hanya 18% rumah tangga yang belanjanya stabil; kelompok yang turun kehilangan sekitar 311 ribu $, hampir sebanyak tambahan dari kelompok yang naik (356 ribu $). Tidak ada tipe kampanye yang menunjukkan tambahan pendapatan terukur dibanding kelompok kontrol – meski penukaran kupon mencapai 15%. Rumah tangga berpendapatan > 75K belanja 44% lebih banyak daripada yang < 35K, rumah tangga dengan anak 11% lebih banyak."
+      status: "Rekomendasi: prioritaskan memenangkan kembali pelanggan yang turun dan ukur kampanye berikutnya dengan kelompok kontrol acak."
+
+  wm-churn-prediction:
+    visual_image: {alt: "Keuntungan berdasarkan threshold (output skrip)"}
+    title: "Prediksi churn untuk toko perlengkapan olahraga saat Piala Dunia"
+    badge: "Proyek ujian · EAH Jena"
+    summary: >-
+      Pelanggan mana yang tetap membeli setelah Piala Dunia sepak bola? Enam
+      klasifikator dengan 10-fold cross-validation, dinilai dengan matriks biaya dalam
+      euro alih-alih akurasi, ditambah optimasi threshold dan segmentasi k-means.
+    metric: {value: "+4.812 €", label: "dari threshold optimal 0,87 dibanding 0,5"}
+    flow: ["800 pelanggan", "Uji signifikansi", "6 model · 10-fold CV", "Matriks biaya", "Optimasi threshold"]
+    tags: ["scikit-learn", "Matriks biaya", "Optimasi threshold", "k-means"]
+    case:
+      context: "Setelah Piala Dunia, banyak pembeli musiman pergi. Toko ingin mengirim kode diskon 12 € kepada pelanggan yang berpotensi churn, tanpa membuang kode untuk pelanggan yang toh akan tetap membeli. Dataset sintetis yang bisa direproduksi berisi 800 pelanggan (42% churn), sengaja diberi noise dan nilai kosong."
+      approach: "Imputasi median, uji t Welch dan uji chi-kuadrat, lalu regresi logistik, naive Bayes, decision tree, k-NN, jaringan saraf, dan random forest dengan 10-fold cross-validation. Penilaian dengan matriks biaya (TP 150 €, FN 138 €, FP 0 €, TN 63 €) dan optimasi threshold lewat kurva ROC."
+      outcome: "Yang hanya membeli saat Piala Dunia churn 52%, pelanggan tetap hanya 22%. Akurasi terbaik: regresi logistik (0,677). Threshold optimal 0,87 menghasilkan 85.989 € – 4.812 € lebih banyak daripada 0,5. Temuan utama: dengan threshold standar, semua model menghasilkan lebih sedikit daripada 'diskon untuk semua' (85.050 €); baru threshold yang dipilih secara ekonomis yang mengalahkan baseline ini."
+      status: "Proyek ujian yang dinilai di M.Sc. E-Commerce. Seperti di solusi mata kuliah, threshold ditentukan pada data latih."
+
+  subscriber-churn:
+    summary: "Prediksi churn untuk pemasaran yang tepat sasaran."
+    tags: ["Klasifikasi", "Python"]
+
+  clothing-classifier:
+    image: {alt: "Contoh gambar dari Fashion-MNIST (output notebook)"}
+    summary: "Mengklasifikasikan pakaian (Fashion-MNIST) ke dalam kategori e-commerce."
+    metric: {value: "85,36%", label: "akurasi"}
+
+  demand-forecasting:
+    title: "Peramalan permintaan dengan PySpark"
+    summary: "Peramalan permintaan untuk data e-commerce."
+
+  odoosynapse:
+    title: "OdooSynapse – otomatisasi faktur berbasis AI"
+    summary: "Pembacaan faktur dengan OCR, koneksi API ke Odoo, workflow n8n, manajemen vendor, dan monitoring."
+    flow: ["Faktur", "OCR", "n8n", "Odoo"]
+    note: "Proyek kampus, repo tidak publik"
+
+  sporthandel-werner:
+    title: "Sporthandel Werner – toko online Magento 2"
+    summary: "Prototipe toko dengan analisis pasar, pesaing, dan sistem (proyek tim)."
+    note: "Proyek kampus, repo tidak publik"
+
+  talking-label:
+    visual_image: {note: "Label rak · Inggris · Arab (RTL)", alt: "Label rak elektronik dengan kode QR dan aplikasi Talking Label dalam bahasa Inggris dan Arab"}
+    title: "Talking Label – info produk lewat suara di smart store"
+    summary: >-
+      Scan kode QR di label rak elektronik, pilih pertanyaan atau ucapkan langsung
+      (vegan? alergen? kedaluwarsa kapan?) lalu dengarkan jawabannya – dalam bahasa
+      Jerman, Inggris, Spanyol, atau Arab, tanpa aplikasi dan tanpa staf.
+    metric: {value: "4,8 / 5", label: "untuk keluaran suara dalam uji pengguna awal dengan 5 orang"}
+    flow: ["QR di ESL", "Browser · 4 bahasa", "Pertanyaan suara", "Netlify function", "Gemini", "Fallback kata kunci"]
+    tags: ["JavaScript", "Web Speech API", "Gemini", "Netlify Functions", "Google Sheets", "Aksesibilitas"]
+    links:
+      - {label: "Demo langsung"}
+    case:
+      context: "Di smart store, label rak elektronik hanya menampilkan nama, harga, dan ukuran. Alergen, status vegan/halal, informasi gizi, dan masa simpan tidak ada – dan kode QR di label tidak mengarah ke mana pun."
+      approach: "Design science research: analisis masalah lewat observasi, prototipe berupa satu halaman web dengan Web Speech API, dua kelompok pengguna (pembeli baru, pelanggan tetap), dan data dikelola di Google Sheet yang dipublikasikan sebagai CSV. Pengembangan lanjutan: empat bahasa termasuk Arab dengan tata letak RTL, dan pertanyaan suara yang diteruskan Netlify function ke Gemini – dengan prompt ketat yang hanya mengizinkan data produk (penting untuk alergen), API key hanya di server, dan fallback kata kunci otomatis. Konsep WebAR sebelumnya dibatalkan demi kesederhanaan."
+      outcome: "Uji pengguna versi pertama berbahasa Jerman dengan lima mahasiswa (skala 1–5): keluaran suara 4,8, kejelasan 4,6, kelengkapan 4,6, kecepatan 4,2. Fitur pertanyaan suara menyasar titik terlemah, yaitu kecepatan; versi multibahasa belum dievaluasi."
+      status: "Proyek riset di semester musim panas 2026, dibimbing oleh Prof. Dr. Andrej Werner. Langkah berikutnya: koneksi ke ESL sungguhan, uji kegunaan yang lebih besar, keluaran suara berbasis AI."
+
+  ab-testing-cookie-cats:
+    title: "A/B test: game mobile Cookie Cats"
+    image: {alt: "Distribusi bootstrap retensi 1 hari per kelompok uji (output notebook)"}
+    summary: "Apakah gerbang level yang lebih lambat memengaruhi retensi pemain? Analisis retensi 1 hari dan 7 hari dengan bootstrapping."
+    tags: ["A/B testing", "Bootstrapping", "pandas"]
+
+  house-price-eda:
+    image: {alt: "Harga jual berdasarkan lebar lahan (output notebook)"}
+    summary: "Analisis eksploratif harga rumah: distribusi, hubungan antarvariabel, dan outlier."
+
+  fifa21-eda:
+    image: {alt: "Rating keseluruhan dan usia (output notebook)"}
+    summary: "Data pemain FIFA 21: asal, distribusi usia, serta hubungan rating dan potensi dengan usia."
+    tags: ["EDA", "Visualisasi", "pandas"]
+
+  netflix-analysis:
+    title: "Durasi film Netflix 2011–2020"
+    image: {alt: "Rata-rata durasi film per tahun (output notebook)"}
+    summary: "Apakah film Netflix makin pendek? Analisis durasi film berdasarkan tahun rilis dan genre."
+
+  android-app-market:
+    title: "Pasar aplikasi Android di Google Play"
+    image: {alt: "Rating aplikasi vs. ukuran aplikasi (output notebook)"}
+    summary: "Analisis pasar 9.659 aplikasi di 33 kategori: rating, ukuran, harga, gratis vs. berbayar, dan sentimen ulasan pengguna."
+
+  nobel-prize:
+    title: "Peraih Nobel 1901–2016"
+    image: {alt: "Porsi peraih yang lahir di AS per dekade (output notebook)"}
+    summary: "911 Hadiah Nobel: asal, jenis kelamin, peraih berulang, dan bagaimana usia peraih berubah dari waktu ke waktu."
+    tags: ["EDA", "Deret waktu", "seaborn"]
+
+  super-bowl-tv:
+    title: "Super Bowl: rating TV & biaya iklan"
+    image: {alt: "Penonton, rating rumah tangga, dan biaya iklan dari waktu ke waktu (output notebook)"}
+    summary: "52 Super Bowl: hasil pertandingan, jumlah penonton, biaya iklan (42.500 $ → 5 juta $), dan pertunjukan paruh waktu."
+
+  scala-github-history:
+    title: "Riwayat GitHub bahasa pemrograman Scala"
+    image: {alt: "Pull request per bulan (output notebook)"}
+    summary: "6.200 pull request dari 467 kontributor: aktivitas proyek dan siapa ahli untuk file tertentu."
+    tags: ["Data wrangling", "Deret waktu", "pandas"]

@@ -1,3 +1,5 @@
+const L = Object.assign({ menu: "Menü", close: "Schließen", more: "Mehr lesen", less: "Weniger" }, window.I18N);
+
 // Thesis console: switch the language of the tool description
 (() => {
   const out = document.getElementById("schema-desc");
@@ -51,7 +53,7 @@
   const setOpen = (open) => {
     nav.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", String(open));
-    btn.textContent = open ? "Schließen" : "Menü";
+    btn.textContent = open ? L.close : L.menu;
   };
   btn.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
   nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
@@ -72,6 +74,6 @@ document.querySelectorAll(".tasks-btn").forEach((b) =>
     const li = b.closest("li");
     const open = li.classList.toggle("open");
     b.setAttribute("aria-expanded", String(open));
-    b.textContent = open ? "Weniger" : "Mehr lesen";
+    b.textContent = open ? L.less : L.more;
   })
 );

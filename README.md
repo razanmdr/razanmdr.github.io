@@ -7,6 +7,9 @@ Portfolio von Mochammad Dary Razan – statische Seite, generiert mit Python + J
 ```
 content/site.yaml       Profil, Stats, Erfahrung, Skills, Zertifikate, Lab, Tour
 content/projects.yaml   Alle Projekte (featured + case -> eigene Case-Study-Seite)
+content/ui.yaml         Feste Texte der Templates auf Deutsch, Englisch und Indonesisch
+content/i18n/en.yaml    Englische Übersetzung von site.yaml und projects.yaml
+content/i18n/id.yaml    Indonesische Übersetzung von site.yaml und projects.yaml
 templates/              Jinja2-Templates (Startseite, Case Study, Lebenslauf, 404)
 static/                 CSS + JS (Filter, Theme-Toggle, Guided Tour)
 build.py                Generator -> _site/
@@ -33,7 +36,14 @@ Das bestehende Repo `razanmdr/playground` bleibt unter `/playground/` erreichbar
 - Kennzahl auf der Karte: `metric: {value: "...", label: "..."}`.
 - Ablaufdiagramm: `flow: [Schritt 1, Schritt 2, ...]`.
 
+## Sprachen
+
+Deutsch liegt unter `/`, Englisch unter `/en/`, Indonesisch unter `/id/`; oben rechts wechselt man die Sprache auf derselben Seite.
+
+- Die deutschen Dateien sind die Quelle. `content/i18n/<sprache>.yaml` enthält nur die übersetzten Felder: Projekte nach `slug`, Listen wie `experience` nach Position.
+- Neues Projekt: zusätzlich in `en.yaml` und `id.yaml` unter `projects:` eintragen. Fehlt eine Übersetzung, erscheint der deutsche Text und `build.py` gibt eine Warnung aus.
+- Neuer fester Text im Template: Schlüssel mit `de`, `en` und `id` in `content/ui.yaml` anlegen und im Template als `{{ t.schluessel }}` verwenden. Fehlt eine Sprache, bricht der Build ab.
+
 ## Später
 
 - AI-Q&A-Widget ("Frag mich" + Job-Fit-Check) über einen Cloudflare Worker als Proxy, damit kein API-Key im Frontend liegt.
-- Englische Version.

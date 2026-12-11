@@ -40,24 +40,24 @@
 - slug: knowledge-assistant
   visual: image
   visual_image: {photo: true, note: "Screenshot der laufenden App · Antwort eines lokalen Modells", src: "static/img/knowledge-assistant.webp", alt: "Knowledge Assistant beantwortet eine Frage zur Wareneingangsprüfung mit nummerierten Quellen"}
-  title: "Knowledge Assistant – interner RAG-Chatbot, komplett lokal"
+  title: "Knowledge Assistant – interner RAG-Chatbot und Berichtsgenerator, komplett lokal"
   category: ai
   featured: true
   badge: "Self-hosted · Open Source"
   summary: >-
-    Beantwortet Fragen zu internen Dokumenten (PDF, Markdown, Text) auf Deutsch
-    und Englisch und nennt die Quelle mit Seitenzahl. Läuft mit Open-Source-Modellen
-    vollständig lokal, es verlassen keine Daten das Haus.
-  metric: {value: "33", label: "automatisierte Tests (pytest, Playwright E2E) in der CI-Pipeline"}
-  flow: ["Dokumente", "Chunking", "Embeddings (Ollama)", "pgvector", "LLM (Qwen 2.5)", "Antwort + Quellen"]
-  tags: ["RAG", "FastAPI", "React", "Ollama", "pgvector", "Docker", "Playwright"]
+    Beantwortet Fragen zu internen Dokumenten mit Quelle und Seitenzahl, liest
+    auch Scans und Diagramme und erstellt Management-Berichte aus Excel- und
+    PDF-Dateien. Rollenbasierter Zugriff, Open-Source-Modelle, alles läuft lokal.
+  metric: {value: "84", label: "automatisierte Tests (pytest, Playwright E2E) in der CI-Pipeline"}
+  flow: ["Dokumente, Scans, Excel", "OCR + Vision", "Embeddings (Ollama)", "pgvector mit Rollenfilter", "LLM (Qwen 2.5)", "Antwort oder Bericht"]
+  tags: ["RAG", "FastAPI", "React", "Ollama", "pgvector", "Tesseract OCR", "pandas", "Docker", "Playwright"]
   links:
     - {label: "Code", url: "https://github.com/razanmdr/knowledge-assistant"}
   case:
-    context: "Unternehmen wollen Wissen aus Handbüchern, Datenblättern und Prozessbeschreibungen per Chat zugänglich machen, dürfen interne Daten aber nicht an öffentliche KI-Dienste geben."
-    approach: "Dokumente werden seitenweise eingelesen, in überlappende Abschnitte geteilt und mit nomic-embed-text in PostgreSQL/pgvector gespeichert. Bei einer Frage holt die FastAPI-Anwendung die ähnlichsten Abschnitte und übergibt sie an ein lokales Qwen-2.5-Modell über Ollama. Der Prompt erlaubt nur Antworten aus dem Kontext; findet das Modell nichts, sagt es das, statt zu raten. Abschnitte mit zu geringer Ähnlichkeit werden verworfen. React-Oberfläche mit Chat-Verlauf, Dokumentliste und aufklappbaren Quellen; alles läuft mit Docker Compose."
-    outcome: "Backend-Tests mit einem deterministischen Fake-LLM (Retrieval, Prompt-Aufbau, Fehlerfälle, Spracherkennung), ein Integrationstest gegen echtes pgvector und Playwright-E2E-Tests mit gemockter API. GitHub Actions führt alle Tests und den Docker-Build bei jedem Push aus."
-    status: "Demo-Projekt mit Beispieldokumenten eines fiktiven Unternehmens. Nächste Schritte: Streaming-Antworten, hybride Suche (BM25 + Vektoren) und ein Evaluationsset zur Messung der Antwortqualität."
+    context: "Unternehmen wollen Wissen aus Handbüchern, Datenblättern und Prozessbeschreibungen per Chat zugänglich machen, dürfen interne Daten aber nicht an öffentliche KI-Dienste geben. Dazu kommen eingescannte Dokumente, Diagramme und Monatszahlen der Abteilungen in Excel."
+    approach: "Dokumente werden seitenweise eingelesen. Gescannte Seiten liest Tesseract-OCR, Diagramme in PDFs beschreibt ein lokales Vision-Modell (Qwen 2.5 VL). Die Abschnitte landen mit nomic-embed-text in PostgreSQL/pgvector, zusammen mit einer Zugriffsgruppe: HR-Dokumente sieht nur HR, gefiltert wird schon in der Datenbank. Antworten kommen nur aus dem gefundenen Kontext; findet das Modell nichts, sagt es das. Für Berichte rechnet pandas Summen, Veränderungen und Zielerreichung aus den Excel-Dateien, lange PDFs werden schrittweise zusammengefasst, und das Modell schreibt nur den Text."
+    outcome: "Eine Zahlenprüfung markiert jede Zahl im Berichtstext, die nicht in den Quelldaten steht. 66 Backend-Tests mit einem deterministischen Fake-LLM (Retrieval, Rechte, OCR-Routing, Berichtszahlen), echte OCR- und pgvector-Integrationstests sowie 18 Playwright-E2E-Tests; GitHub Actions führt alles und den Docker-Build bei jedem Push aus."
+    status: "Demo-Projekt mit Beispieldaten eines fiktiven Unternehmens; die Benutzerauswahl steht stellvertretend für SSO. Nächste Schritte: Streaming-Antworten, hybride Suche (BM25 + Vektoren) und ein Evaluationsset zur Messung der Antwortqualität."
 
 - slug: jenoptik-liefermonitor
   visual: dashboard

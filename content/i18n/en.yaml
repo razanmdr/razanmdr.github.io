@@ -1,0 +1,344 @@
+# English overlay for content/site.yaml and content/projects.yaml.
+# Only translated fields are listed; everything else comes from the German files.
+# Lists of objects (experience, skills, lab …) are matched by position, projects by slug.
+
+categories:
+  de: "Data Engineering & BI"
+  da: "Data Analytics"
+  ml: "Machine Learning"
+  ai: "AI & LLM"
+  ecom: "E-Commerce & Digitalization"
+
+site:
+  person:
+    status: "Available full-time now · master's thesis in parallel until 03/2027"
+    open_to: "Open to data, AI and QA roles"
+    tagline: "Data, AI agents and software you can rely on."
+    intro: >-
+      I build data-driven applications, automate software tests and, in my master's
+      thesis, study how reliably AI systems work in practice. At JENOPTIK I built a
+      real-time delivery monitor on SAP S/4HANA; at Siemens Energy and NT AG I
+      automated tests.
+    focus: ["AI & LLM evaluation", "Data & BI", "Quality engineering"]
+    degree_note: "M.Sc. E-Commerce (Data/AI), EAH Jena · graduating 03/2027"
+
+  stats:
+    - {label: "public repos"}
+    - {label: "projects in the portfolio"}
+    - {label: "customer journeys tested (banking)"}
+    - {label: "unit tests in the playground"}
+
+  experience:
+    - period: "02.2026 – present"
+      role: "Software developer (freelance)"
+      company: "Self-employed"
+      short: "Freelance"
+      story: >-
+        Since February 2026 I have been developing SaaS solutions for small and
+        medium-sized businesses as a freelancer, from concept and implementation to
+        running the web applications. I also advise these companies on
+        digitalization, data and the use of AI.
+    - role: "Working student, software testing (focus on test automation)"
+      story: >-
+        For twelve months I drove test automation for banking applications at NT AG.
+        I designed test scenarios for more than 50 customer journeys and turned them
+        into automated end-to-end tests with Playwright and TypeScript. The tests run
+        in the CI/CD pipelines; I used manual functional tests where automation made
+        no sense and summarized the results in quality reports.
+    - role: "Working student, data science (bachelor's thesis)"
+      story: >-
+        Over four months, for my bachelor's thesis, I built a real-time delivery
+        monitor for the SCM Logistics & Processes team. The data comes straight from
+        SAP S/4HANA through ABAP CDS views, and dashboards in SAP Analytics Cloud show
+        the delivery status live instead of in batch reports. Finally, I ran
+        performance and load tests and trained the users.
+    - role: "Working student, software & application testing"
+      story: >-
+        For eight months I tested applications on more than 50 iOS devices and
+        checked RFID-based login cards. I also supported the MDM integration with
+        Intune and Azure AD and wrote the technical documentation.
+    - role: "Working student, software development & quality assurance"
+      area: "Maintenance, production and maintenance applications"
+      story: >-
+        For 15 months I tested production and maintenance applications functionally
+        and non-functionally, including on laptops and iPads. I automated recurring
+        test cases with Selenium and built a .NET application that automates
+        recurring test and support processes.
+    - role: "Software developer (internship)"
+      area: "Research and development"
+      story: >-
+        During a seven-month internship in research and development I worked on a
+        smart camera that reads container IDs with OCR, and tested the camera. I also
+        developed web and mobile applications.
+    - role: "Data validation (freelance)"
+      summary: "Collected data for AI training and checked whether images in the system matched their English and German descriptions."
+    - role: "Software quality assurance (freelance)"
+      summary: "Holiday job: field-tested e-scooters with end-to-end tests of the app, from QR scan and payment to ending the ride, across a large number of scooters."
+
+  skills:
+    - group: "AI & machine learning"
+    - group: "Data engineering & BI"
+    - group: "Quality & automation"
+      items: ["ISTQB", "Test planning", "Playwright", "pytest", "Selenium", "Cypress", "Azure DevOps", "CI/CD", "Jira", "Confluence"]
+    - group: "Application development"
+    - group: "E-commerce systems"
+
+  interests: ["LLM evaluation", "AI agents", "recommender systems"]
+
+  education:
+    - {degree: "M.Sc. E-Commerce, focus on Data/AI", period: "until 03/2027"}
+    - {degree: "B.Sc. Business Engineering (E-Commerce)", period: "completed 2024"}
+
+  languages: ["German (C1)", "English (C1)", "Indonesian (native)"]
+
+  study_note: >-
+    Between and alongside these positions: full-time studies at Ernst-Abbe-Hochschule
+    Jena, B.Sc. Business Engineering (E-Commerce) until 2024, then M.Sc. E-Commerce
+    with a focus on Data/AI.
+
+  lab:
+    - title: "Talking Label – live demo"
+      desc: "Product information read aloud in four languages, questions by microphone. Best opened on a phone."
+    - title: "Snake – Python in the browser"
+      desc: "1–2 players. Game logic in Python, running in the browser via Pyodide. 12 unit tests."
+    - title: "Chess rules"
+      desc: "OOP pieces and a validation chain for moves, with a test mode in the browser. 23 unit tests."
+
+projects:
+  masterarbeit-function-calling:
+    title: "Function calling by LLM agents in e-commerce"
+    badge: "Master's thesis · 03/2027"
+    summary: >-
+      How reliably do LLM agents choose the right tool and extract the right
+      parameters? A benchmark with 100 test cases: API models against local
+      open-weight models, with English and German schemas and queries.
+    metric: {label: "test cases in the benchmark"}
+    flow: ["Test cases (DE/EN)", "Tool schemas", "API & local LLMs", "Tool choice & parameters", "Evaluation"]
+    tags: ["LLM evaluation", "Function calling", "Schema localization"]
+    case:
+      context: "LLM agents in e-commerce have to call tools reliably – a product search, a return or an order lookup. In Germany customers ask in German, but the tool definitions (function names, descriptions, parameters) are usually written in English."
+      question: "How does the language of the user query and of the tool schema affect tool choice and parameter extraction – and does translating the tool descriptions (schema localization) help?"
+      approach: "2×2 design: user query in German or English × tool schema in German or English, plus schema localization as an intervention. A benchmark of 100 test cases from several categories (including database queries, returns and product information). API models are compared with an open-weight model running locally. Measured are the accuracy of the tool choice and the correctness of the extracted parameters."
+      example_note: "Example of a tool schema localized into German (illustrative). Expected call for „Zeig mir Laufschuhe unter 100 €“ (“Show me running shoes under €100”): search_products(category=\"running_shoes\", max_price=100)."
+      status: "Ongoing master's thesis at EAH Jena, supervised by Prof. Dr. Marek Opuszko; expected completion 03/2027."
+
+  knowledge-assistant:
+    visual_image: {note: "Screenshot of the running app · answer from a local model", alt: "Knowledge Assistant answering a question about incoming goods inspection with numbered sources"}
+    title: "Knowledge Assistant – internal RAG chatbot and report generator, fully local"
+    summary: >-
+      Answers questions about internal documents with source and page, also reads
+      scans and charts, and creates management reports from Excel and PDF files.
+      Role-based access, open-source models, everything runs locally.
+    metric: {label: "automated tests (pytest, Playwright E2E) in the CI pipeline"}
+    flow: ["Documents, scans, Excel", "OCR + vision", "Embeddings (Ollama)", "pgvector with role filter", "LLM (Qwen 2.5)", "Answer or report"]
+    case:
+      context: "Companies want to make knowledge from manuals, data sheets and process descriptions available through chat, but must not send internal data to public AI services. On top of that come scanned documents, charts and monthly department figures in Excel."
+      approach: "Documents are read page by page. Tesseract OCR reads scanned pages, and a local vision model (Qwen 2.5 VL) describes charts inside PDFs. The chunks are stored with nomic-embed-text in PostgreSQL/pgvector together with an access group: only HR sees HR documents, and the filter is applied in the database. Answers come only from the retrieved context; if the model finds nothing, it says so. For reports, pandas calculates totals, changes and target achievement from the Excel files, long PDFs are summarized step by step, and the model only writes the text."
+      outcome: "A number check flags every figure in the report text that is not in the source data. 66 backend tests with a deterministic fake LLM (retrieval, permissions, OCR routing, report figures), real OCR and pgvector integration tests, and 18 Playwright E2E tests; GitHub Actions runs everything plus the Docker build on every push."
+      status: "Demo project with sample data from a fictional company; the user picker stands in for SSO. Next steps: streaming answers, hybrid search (BM25 + vectors) and an evaluation set to measure answer quality."
+
+  jenoptik-liefermonitor:
+    title: "Real-time delivery monitor at JENOPTIK"
+    badge: "Bachelor's thesis · internal"
+    summary: >-
+      Live monitoring of outbound logistics: ABAP CDS views on SAP S/4HANA as the
+      data basis, live dashboards in SAP Analytics Cloud.
+    metric: {label: "delivery status straight from S/4HANA instead of batch reports"}
+    flow: ["SAP S/4HANA", "ABAP CDS views", "Live connection", "SAP Analytics Cloud", "Logistics team"]
+    case:
+      context: "Bachelor's thesis in the company. The goal was a live view of the status of outbound deliveries."
+      approach: "Data model with ABAP CDS views directly on S/4HANA, live dashboards in SAP Analytics Cloud, plus performance and load tests."
+      outcome: "Real-time delivery monitor including user training."
+      status: "Internal project; code and data are not public."
+
+  fraud-detection-monitor:
+    summary: >-
+      Monitors a fraud detection model in production. NannyML (CBPE) estimates the
+      model's performance before the real labels arrive.
+    metric: {value: "94.36%", label: "reference accuracy that CBPE uses to estimate production without labels"}
+    flow: ["Reference data", "Model", "Production data", "NannyML CBPE", "Performance estimate"]
+    case:
+      context: "In fraud detection the real labels often arrive weeks later. Until then it is unclear whether the model still works well."
+      approach: "NannyML with confidence-based performance estimation (CBPE) to estimate performance without labels and detect degradation early."
+      outcome: "Baseline accuracy of 94.36% as the reference for monitoring."
+
+  financebot-rag:
+    title: "FinanceBot – RAG for financial documents"
+    summary: "Answers questions about PDF, CSV and Excel documents with retrieval-augmented generation."
+    metric: {label: "file formats: PDF, CSV, Excel"}
+    flow: ["Documents", "Parsing", "Embeddings", "ChromaDB", "Gemini", "Answer"]
+    case:
+      context: "Financial data is scattered across PDFs, CSVs and Excel files. Answers should be grounded in the documents."
+      approach: "Documents are parsed, stored as embeddings in ChromaDB and passed to Gemini as context for every question."
+
+  sentiment-analysis:
+    title: "Sentiment analysis of social media data"
+    summary: >-
+      Classifies tweets about the GOP debate as negative, neutral or positive. Text
+      preprocessing, TF-IDF and a comparison of five ML models.
+    metric: {value: "70%", label: "accuracy (SVM, best of 5 models)"}
+    flow: ["Tweets", "Cleaning", "TF-IDF", "5 models", "Comparison"]
+    case:
+      context: "Tweets about the GOP debate, three classes: negative, neutral, positive. Test set of 2,775 tweets, about 62% of them negative."
+      approach: "Case folding, removing stop words, punctuation, digits and non-ASCII characters, then TF-IDF. Compared: SVM, naive Bayes, decision tree, random forest and a multi-layer perceptron."
+      outcome: "SVM reaches the highest accuracy at 70%, just ahead of random forest (69%). The neutral and positive classes are much harder to detect because of the class imbalance; naive Bayes predicts almost only 'negative'."
+
+  bank-debt-recovery:
+    visual_image: {alt: "Actual vs. expected recovery around the $1,000 threshold (notebook output)"}
+    title: "Is the more expensive collection strategy worth it?"
+    summary: >-
+      Regression discontinuity on 1,882 bank accounts: does the more intensive
+      collection strategy from $1,000 of expected recovery bring in more than it costs?
+    metric: {value: "+$278", label: "additional recovery per customer (p < 0.001)"}
+    flow: ["$1,000 threshold", "Balance tests", "OLS + indicator", "Robustness check"]
+    case:
+      context: "From $1,000 of expected recovery, a bank uses a more intensive collection strategy that costs $50 more per customer."
+      question: "Is the jump in actual recovery at the threshold larger than the extra cost?"
+      approach: "Comparison of customers just below and above the threshold ($900–1,100, 183 customers): Kruskal-Wallis test for age, chi-square test for sex. Then an OLS regression with an indicator for ≥ $1,000 and a robustness check with a narrower window ($950–1,050)."
+      outcome: "Age (p = 0.063) and sex (p = 0.54) do not differ significantly, so the groups are comparable. The more expensive strategy brings +$278 per customer (p < 0.001), +$287 in the narrower window (p = 0.012) – far more than the $50 extra cost."
+
+  shopbot:
+    illustration:
+      lines: [[user, "Running shoes under €80?"], [bot, "3 results – sorted by rating"], [user, "Show sales by country"]]
+    title: "ShopBot – AI shopping assistant"
+    summary: "Conversational assistant with product search and an analytics dashboard, based on the UCI Online Retail dataset."
+
+  retail-pipeline:
+    summary: "End-to-end pipeline for Walmart sales data."
+    flow: ["Raw data", "Extract", "Transform", "Load"]
+
+  energy-etl:
+    title: "ETL pipeline for energy data"
+    summary: "Electricity market data from the U.S. Department of Energy, from CSV and nested JSON."
+
+  pyspark-orders:
+    title: "Cleaning order data with PySpark"
+    summary: "Cleaning an e-commerce order dataset with PySpark."
+
+  dbt-bank-marketing:
+    title: "Modeling campaign data"
+    summary: "Transforming and cleaning bank marketing campaign data."
+
+  london-travel:
+    summary: "Analysis of twelve years of Transport for London data."
+
+  ticket-classifier:
+    summary: "CNN text classifier trained from scratch for five categories of financial services."
+    metric: {value: "75.6%", label: "accuracy"}
+
+  retail-customer-analytics:
+    visual_image: {alt: "Share of growers, holders and decliners (analysis output)"}
+    title: "Retail customer analytics: who grows, who leaves, do campaigns work?"
+    summary: >-
+      1.47 million transactions from 2,469 households (Dunnhumby/84.51° Complete
+      Journey): segmentation into growers, holders and decliners, campaign effect
+      against a control group, and the influence of income and children.
+    metric: {value: "+44%", label: "annual spend with income > 75K vs. < 35K (p < 0.001)"}
+    flow: ["1.47M transactions", "Segmentation H1 vs. H2", "Campaign DiD", "Welch t-tests", "Recommendations"]
+    tags: ["pandas", "Difference-in-differences", "Segmentation", "SciPy"]
+    case:
+      context: "A grocery retailer with stagnating growth has transaction, demographic and campaign data but hardly uses it. Concept developed with Timur Manuev and Mohamed Saci Hameurreras in the Customer Experience course (Prof. Dr. Marek Opuszko); I then carried out the analysis on my own."
+      approach: "Segmentation of the 1,684 continuously active households by change in spending, second vs. first half of the year (±10%). Effect of 19 campaigns (types A/B/C) measured with difference-in-differences against households that were not targeted. Income and children groups compared with Welch t-tests and basket shares."
+      outcome: "Only 18% of households keep their spending stable; decliners lose about $311K, almost as much as growers add ($356K). No campaign type shows measurable extra revenue against the control group – despite coupon redemption of up to 15%. Households with income > 75K spend 44% more than those < 35K, households with children 11% more."
+      status: "Recommendation: prioritize winning back decliners and measure future campaigns with a randomized control group."
+
+  wm-churn-prediction:
+    visual_image: {alt: "Profit depending on the threshold (script output)"}
+    title: "Churn prediction for a World Cup sporting goods shop"
+    badge: "Graded project · EAH Jena"
+    summary: >-
+      Which customers keep buying after the football World Cup? Six classifiers
+      with 10-fold cross-validation, evaluated with a cost matrix in euros instead
+      of accuracy, plus threshold optimization and k-means segmentation.
+    metric: {value: "+€4,812", label: "from the optimal threshold of 0.87 instead of 0.5"}
+    flow: ["800 customers", "Significance tests", "6 models · 10-fold CV", "Cost matrix", "Threshold optimization"]
+    tags: ["scikit-learn", "Cost matrix", "Threshold optimization", "k-means"]
+    case:
+      context: "After a World Cup many hype buyers leave. The shop wants to send likely churners a €12 discount code without wasting codes on customers who would buy anyway. Synthetic, reproducible dataset of 800 customers (42% churn), deliberately with noise and missing values."
+      approach: "Median imputation, Welch t-tests and chi-square tests, then logistic regression, naive Bayes, decision tree, k-NN, a neural network and random forest with 10-fold cross-validation. Evaluation with a cost matrix (TP €150, FN €138, FP €0, TN €63) and threshold optimization via the ROC curve."
+      outcome: "Customers who only buy during the World Cup churn at 52%, regular customers at only 22%. Best accuracy: logistic regression (0.677). The optimal threshold of 0.87 yields €85,989 – €4,812 more than 0.5. Key insight: with the default threshold every model earns less than 'discount for everyone' (€85,050); only an economically chosen threshold beats this baseline."
+      status: "Graded project in the M.Sc. E-Commerce. As in the course solution, the threshold was chosen on the training data."
+
+  subscriber-churn:
+    summary: "Churn prediction for targeted marketing."
+    tags: ["Classification", "Python"]
+
+  clothing-classifier:
+    image: {alt: "Sample images from Fashion-MNIST (notebook output)"}
+    summary: "Classifies clothing items (Fashion-MNIST) into e-commerce categories."
+    metric: {value: "85.36%", label: "accuracy"}
+
+  demand-forecasting:
+    title: "Demand forecasting with PySpark"
+    summary: "Demand forecasting for e-commerce data."
+
+  odoosynapse:
+    title: "OdooSynapse – AI-assisted invoice automation"
+    summary: "OCR invoice capture, API connection to Odoo, n8n workflows, vendor management and monitoring."
+    flow: ["Invoice", "OCR", "n8n", "Odoo"]
+    note: "University project, no public repo"
+
+  sporthandel-werner:
+    title: "Sporthandel Werner – Magento 2 online shop"
+    summary: "Shop prototype with market, competitor and system analysis (team project)."
+    note: "University project, no public repo"
+
+  talking-label:
+    visual_image: {note: "Shelf label · English · Arabic (RTL)", alt: "Electronic shelf label with QR code and the Talking Label app in English and Arabic"}
+    title: "Talking Label – product information by voice in the smart store"
+    summary: >-
+      Scan the QR code on the electronic shelf label, pick a question or ask it out
+      loud (vegan? allergens? best before?) and listen to the answer – in German,
+      English, Spanish or Arabic, without an app and without staff.
+    metric: {value: "4.8 / 5", label: "for speech output in a pilot user test with 5 people"}
+    flow: ["QR on the ESL", "Browser · 4 languages", "Spoken question", "Netlify function", "Gemini", "Keyword fallback"]
+    tags: ["JavaScript", "Web Speech API", "Gemini", "Netlify Functions", "Google Sheets", "Accessibility"]
+    links:
+      - {label: "Live demo"}
+    case:
+      context: "In the smart store, the electronic shelf label shows only name, price and size. Allergens, vegan/halal status, nutrition facts and shelf life are missing – and the QR code on the label leads nowhere."
+      approach: "Design science research: problem analysis through observation, a prototype as a single web page with the Web Speech API, two user groups (first-time buyer, regular customer) and data maintained in a Google Sheet published as CSV. Further development: four languages including Arabic with an RTL layout, and spoken questions that a Netlify function passes to Gemini – with a strict prompt that allows only the product data (important for allergens), the API key only on the server and an automatic keyword fallback. An earlier WebAR concept was dropped for simplicity."
+      outcome: "User test of the first, German-language version with five students (scale 1–5): speech output 4.8, clarity 4.6, completeness 4.6, speed 4.2. The spoken-question feature targets the weakest point, speed; the multilingual version has not been evaluated yet."
+      status: "Research project in the summer semester 2026, supervised by Prof. Dr. Andrej Werner. Next steps: connecting real ESLs, a larger usability test, AI-based speech output."
+
+  ab-testing-cookie-cats:
+    title: "A/B test: mobile game Cookie Cats"
+    image: {alt: "Bootstrap distributions of 1-day retention per test group (notebook output)"}
+    summary: "Does a later level gate affect player retention? Analysis of 1-day and 7-day retention with bootstrapping."
+    tags: ["A/B testing", "Bootstrapping", "pandas"]
+
+  house-price-eda:
+    image: {alt: "Sale price by lot frontage (notebook output)"}
+    summary: "Exploratory analysis of house prices: distributions, relationships and outliers."
+
+  fifa21-eda:
+    image: {alt: "Overall rating and age (notebook output)"}
+    summary: "Player data from FIFA 21: origin, age distribution and how rating and potential relate to age."
+    tags: ["EDA", "Visualization", "pandas"]
+
+  netflix-analysis:
+    title: "Netflix movie lengths 2011–2020"
+    image: {alt: "Average movie length per year (notebook output)"}
+    summary: "Are Netflix movies getting shorter? Analysis of movie length by release year and genre."
+
+  android-app-market:
+    title: "Android app market on Google Play"
+    image: {alt: "App rating vs. app size (notebook output)"}
+    summary: "Market analysis of 9,659 apps in 33 categories: ratings, size, price, free vs. paid and the sentiment of user reviews."
+
+  nobel-prize:
+    title: "Nobel Prize winners 1901–2016"
+    image: {alt: "Share of US-born laureates per decade (notebook output)"}
+    summary: "911 Nobel Prizes: origin, gender, repeat laureates and how the age of laureates has changed over time."
+    tags: ["EDA", "Time series", "seaborn"]
+
+  super-bowl-tv:
+    title: "Super Bowl: TV ratings & ad costs"
+    image: {alt: "Viewers, household rating and ad cost over time (notebook output)"}
+    summary: "52 Super Bowls: game results, viewer numbers, ad costs ($42,500 → $5 million) and halftime shows."
+
+  scala-github-history:
+    title: "GitHub history of the Scala language"
+    image: {alt: "Pull requests per month (notebook output)"}
+    summary: "6,200 pull requests from 467 contributors: project activity and who the experts for a given file are."
+    tags: ["Data wrangling", "Time series", "pandas"]

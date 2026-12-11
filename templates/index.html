@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% macro banner(p) %}
   {% if p.visual_image or p.image %}{% set im = p.visual_image or p.image %}
-  <div class="project-visual{% if not im.photo %} plot{% endif %}"><img src="{{ im.src }}" alt="{{ im.alt }}" loading="lazy" decoding="async"></div>
+  <div class="project-visual{% if not im.photo %} plot{% endif %}"><img src="{{ root }}{{ im.src }}" alt="{{ im.alt }}" loading="lazy" decoding="async"></div>
   {% else %}
   <div class="project-visual flow-visual cat-{{ p.category }}" aria-hidden="true">
     <ol>{% for s in (p.flow or p.tags)[:3] %}<li>{{ s | replace(" · ", ", ") }}</li>{% endfor %}</ol>
@@ -15,13 +15,13 @@
 <section class="hero" id="top">
   <div class="container hero-grid">
     <div>
-      <p class="eyebrow"><span class="status-dot"></span>Ab sofort verfügbar, Vollzeit · Jena, offen für Deutschland und Österreich</p>
-      <h1>AI & Data Engineer mit <span>QA-Hintergrund</span></h1>
+      <p class="eyebrow"><span class="status-dot"></span>{{ t.hero_status }}</p>
+      <h1>{{ t.hero_h1 }} <span>{{ t.hero_h1_em }}</span></h1>
       <p class="hero-lead">{{ person.intro }}</p>
       <div class="tags hero-tags">{% for f in person.focus %}<span>{{ f }}</span>{% endfor %}</div>
       <div class="actions">
-        <a class="button primary" href="#projekte">Projekte ansehen</a>
-        <a class="button secondary" href="mailto:{{ person.email }}">E-Mail schreiben</a>
+        <a class="button primary" href="#projekte">{{ t.btn_projects }}</a>
+        <a class="button secondary" href="mailto:{{ person.email }}">{{ t.btn_email }}</a>
       </div>
       <p class="social-links">
         <a href="{{ person.github }}" target="_blank" rel="noopener">GitHub</a>
@@ -29,81 +29,81 @@
         <a href="mailto:{{ person.email }}">{{ person.email }}</a>
       </p>
     </div>
-    <aside class="profile-card" aria-label="Kurzprofil">
+    <aside class="profile-card" aria-label="{{ t.profile }}">
       <div class="profile-intro">
-        <img class="profile-photo" src="{{ person.photo }}" alt="Porträt von {{ person.name }}" width="136" height="136">
-        <div class="profile-heading"><p class="kicker">Kurzprofil</p><h2>{{ person.name }}</h2></div>
+        <img class="profile-photo" src="{{ root }}{{ person.photo }}" alt="{{ t.photo_alt }} {{ person.name }}" width="136" height="136">
+        <div class="profile-heading"><p class="kicker">{{ t.profile }}</p><h2>{{ person.name }}</h2></div>
       </div>
       <div class="profile-stats">
-        <div><strong>3 Werkstudentenstellen in Deutschland</strong><span>JENOPTIK, Siemens Energy, NT AG</span></div>
-        <div><strong>M.Sc. E-Commerce, Data/AI</strong><span>EAH Jena, Abschluss 03/2027, nur noch Masterarbeit</span></div>
-        <div><strong>{{ projects | length }} Projekte im Portfolio</strong><span>{{ featured | length - 1 }} davon als Case Study mit Kennzahl</span></div>
+        <div><strong>{{ t.stat_jobs }}</strong><span>JENOPTIK, Siemens Energy, NT AG</span></div>
+        <div><strong>M.Sc. E-Commerce, Data/AI</strong><span>{{ t.stat_degree_sub }}</span></div>
+        <div><strong>{{ t.stat_projects | replace("{n}", projects | length) }}</strong><span>{{ t.stat_projects_sub | replace("{n}", featured | length - 1) }}</span></div>
       </div>
-      <div class="availability"><strong>Deutsch C1 · Englisch C1 · ISTQB</strong><span>Lebenslauf auf Anfrage per E-Mail</span></div>
+      <div class="availability"><strong>{{ t.avail }}</strong><span>{{ t.avail_sub }}</span></div>
     </aside>
   </div>
 </section>
 
 <section class="section soft" id="ueber-mich">
   <div class="container split">
-    <div><p class="kicker">Über mich</p><h2>{{ person.tagline }}</h2></div>
+    <div><p class="kicker">{{ t.nav_about }}</p><h2>{{ person.tagline }}</h2></div>
     <div class="prose">
-      <p>Ich komme aus der Softwarequalität: Bei Siemens Energy, JENOPTIK und der NT AG habe ich Anwendungen getestet und Tests automatisiert, von Produktions- und Wartungssoftware bis zu Banking-Anwendungen. Daraus ist mein Blick auf Daten und KI entstanden: Ein System ist erst nützlich, wenn man ihm vertrauen kann.</p>
-      <p>Bei JENOPTIK habe ich in meiner Bachelorarbeit einen Echtzeit-Liefermonitor auf SAP S/4HANA gebaut. In meiner Masterarbeit messe ich, wie zuverlässig LLM-Agents im E-Commerce das richtige Tool wählen, auf Deutsch und auf Englisch.</p>
-      <p>Interessen: {{ site.interests | join(", ") }}.</p>
+      <p>{{ t.about_p1 }}</p>
+      <p>{{ t.about_p2 }}</p>
+      <p>{{ t.interests }}: {{ site.interests | join(", ") }}.</p>
     </div>
   </div>
 </section>
 
 <section class="section" id="kenntnisse">
   <div class="container">
-    <p class="kicker">Kenntnisse</p>
-    <h2>Womit ich arbeite</h2>
+    <p class="kicker">{{ t.nav_skills }}</p>
+    <h2>{{ t.skills_h2 }}</h2>
     <div class="skills-grid">
       {% for g in site.skills %}
       <div class="skill"><span class="skill-num">{{ "%02d" | format(loop.index) }}</span><h3>{{ g.group }}</h3><p>{{ g["items"] | join(", ") }}</p></div>
       {% endfor %}
-      <div class="skill"><span class="skill-num">{{ "%02d" | format(site.skills | length + 1) }}</span><h3>Sprachen</h3><p>{{ site.languages | join(", ") }}</p></div>
+      <div class="skill"><span class="skill-num">{{ "%02d" | format(site.skills | length + 1) }}</span><h3>{{ t.languages_h3 }}</h3><p>{{ site.languages | join(", ") }}</p></div>
     </div>
   </div>
 </section>
 
 <section class="section projects-section" id="projekte">
   <div class="container">
-    <p class="kicker">Projekte</p>
-    <h2>Ausgewählte Projekte</h2>
-    <p class="section-lead">Von der Masterarbeit über Data Engineering bis zu Machine Learning und Analytics. Kennzahlen stammen aus Notebooks, Modellen und Nutzertests; wo es keine gibt, steht keine.</p>
+    <p class="kicker">{{ t.nav_projects }}</p>
+    <h2>{{ t.projects_h2 }}</h2>
+    <p class="section-lead">{{ t.projects_lead }}</p>
 
     <article class="thesis-card" id="masterarbeit">
       <div class="thesis-text">
-        <p class="project-meta">Masterarbeit · EAH Jena · Abschluss 03/2027</p>
+        <p class="project-meta">{{ t.thesis_meta }}</p>
         <h3><a href="projects/{{ thesis.slug }}/">{{ thesis.title }}</a></h3>
         <p>{{ thesis.summary }}</p>
         <dl class="facts">
-          <div><dt>Testfälle</dt><dd>{{ thesis.metric.value }}</dd></div>
-          <div><dt>Gemessen</dt><dd>Tool-Auswahl und Parameter</dd></div>
-          <div><dt>Betreuung</dt><dd>Prof. Dr. Marek Opuszko</dd></div>
+          <div><dt>{{ t.fact_cases }}</dt><dd>{{ thesis.metric.value }}</dd></div>
+          <div><dt>{{ t.fact_measured }}</dt><dd>{{ t.fact_measured_val }}</dd></div>
+          <div><dt>{{ t.fact_supervision }}</dt><dd>Prof. Dr. Marek Opuszko</dd></div>
         </dl>
-        <a class="project-link" href="projects/{{ thesis.slug }}/">Zum Studiendesign →</a>
+        <a class="project-link" href="projects/{{ thesis.slug }}/">{{ t.thesis_link }}</a>
       </div>
       <section class="testcase" aria-labelledby="testcase-head">
         <div class="testcase-head">
-          <h4 id="testcase-head">Ein Testfall</h4>
-          <div class="toggle" role="group" aria-label="Sprache der Tool-Beschreibung">
+          <h4 id="testcase-head">{{ t.testcase_h }}</h4>
+          <div class="toggle" role="group" aria-label="{{ t.toggle_label }}">
             <button type="button" data-lang="de" aria-pressed="true">Schema DE</button>
             <button type="button" data-lang="en" aria-pressed="false">Schema EN</button>
           </div>
         </div>
-        <small>Anfrage im Shop</small>
+        <small>{{ t.query_label }}</small>
         <p class="query">„Zeig mir Laufschuhe unter 100 €“</p>
-        <small>Tool-Beschreibung, die das Modell sieht</small>
+        <small>{{ t.desc_label }}</small>
         <pre id="schema-desc" aria-live="polite"><span class="k">search_products</span>: "Sucht Produkte im Katalog nach Kategorie und Preis."</pre>
-        <small>Erwarteter Aufruf</small>
+        <small>{{ t.expected_call }}</small>
 <pre><span class="k">search_products</span>(
   <span class="k">category</span>=<mark>"running_shoes"</mark>,
   <span class="k">max_price</span>=<mark>100</mark>
 )</pre>
-        <p class="testcase-foot">Illustratives Beispiel. Gemessen wird, ob das Modell dieses Tool wählt und die markierten Werte richtig füllt.</p>
+        <p class="testcase-foot">{{ t.testcase_foot }}</p>
       </section>
     </article>
 
@@ -118,9 +118,9 @@
           {% if p.metric %}<p class="project-metric"><b>{{ p.metric.value }}</b> {{ p.metric.label }}</p>{% endif %}
           <div class="tags">{% for t in p.tags[:3] %}<span>{{ t }}</span>{% endfor %}</div>
           <p class="project-links">
-            <a href="projects/{{ p.slug }}/">Case Study</a>
+            <a href="projects/{{ p.slug }}/">{{ t.case_study }}</a>
             {% for l in p.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
-            {% if p.internal %}<span>Intern, kein öffentlicher Code</span>{% endif %}
+            {% if p.internal %}<span>{{ t.internal }}</span>{% endif %}
           </p>
         </div>
       </article>
@@ -129,9 +129,9 @@
 
     <div class="more-projects">
       <div class="more-head">
-        <h3>{{ rest | length }} weitere Projekte</h3>
-        <div class="filters" role="group" aria-label="Nach Bereich filtern">
-          <button type="button" class="filter" data-filter="all" aria-pressed="true">Alle</button>
+        <h3>{{ t.more_projects | replace("{n}", rest | length) }}</h3>
+        <div class="filters" role="group" aria-label="{{ t.filter_label }}">
+          <button type="button" class="filter" data-filter="all" aria-pressed="true">{{ t.filter_all }}</button>
           {% for key, label in categories.items() %}{% set n = rest | selectattr("category", "equalto", key) | list | length %}{% if n %}
           <button type="button" class="filter" data-filter="{{ key }}" aria-pressed="false">{{ label }} <span>{{ n }}</span></button>
           {% endif %}{% endfor %}
@@ -144,18 +144,18 @@
           <h4>{% if p.links %}<a href="{{ p.links[0].url }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h4>
           <p>{{ p.summary }}</p>
           {% if p.metric %}<p class="mini-metric"><b>{{ p.metric.value }}</b> {{ p.metric.label }}</p>{% endif %}
-          <p class="stack">{{ p.tags | join(" · ") }}{% if not p.links %} · <em>{{ p.note or "Hochschulprojekt" }}</em>{% endif %}</p>
+          <p class="stack">{{ p.tags | join(" · ") }}{% if not p.links %} · <em>{{ p.note or t.uni_project }}</em>{% endif %}</p>
         </li>
         {% endfor %}
       </ul>
-      <button type="button" class="button outline show-all" id="show-all" hidden>Alle {{ rest | length }} Projekte zeigen</button>
+      <button type="button" class="button outline show-all" id="show-all" hidden>{{ t.show_all | replace("{n}", rest | length) }}</button>
     </div>
 
     <div class="lab" id="playground">
-      <h3>Im Browser ausprobieren</h3>
+      <h3>{{ t.lab_h }}</h3>
       <ul>
         {% for l in site.lab %}
-        <li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.title | replace(" – ", ": ") }}</a><p>{{ l.desc | replace("1–2", "Ein oder zwei") }}{% if l.lang %} Oberfläche auf Englisch.{% endif %}</p><div class="tags">{% for t in l.tags %}<span>{{ t }}</span>{% endfor %}</div></li>
+        <li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.title | replace(" – ", ": ") }}</a><p>{{ l.desc | replace("1–2", t.one_or_two) }}{% if l.lang %}{{ t.ui_english }}{% endif %}</p><div class="tags">{% for t in l.tags %}<span>{{ t }}</span>{% endfor %}</div></li>
         {% endfor %}
       </ul>
     </div>
@@ -164,28 +164,28 @@
 
 <section class="section" id="werdegang">
   <div class="container">
-    <p class="kicker">Werdegang</p>
-    <h2>Berufserfahrung</h2>
-    <p class="section-sub">Jeder Balken zeigt die echte Dauer, von {{ timeline.years[0] }} bis heute.</p>
+    <p class="kicker">{{ t.nav_career }}</p>
+    <h2>{{ t.career_h2 }}</h2>
+    <p class="section-sub">{{ t.career_sub | replace("{y}", timeline.years[0]) }}</p>
     <div class="ruler-scroll">
       <div class="ruler" style="--t:{{ timeline.total }};--now:{{ timeline.now }}" role="img"
-           aria-label="Zeitstrahl der beruflichen Stationen von {{ timeline.years[0] }} bis heute">
+           aria-label="{{ t.ruler_label | replace("{y}", timeline.years[0]) }}">
         <div class="lane">
           {% for s in timeline.spans %}
           <div class="bar{% if s.qa %} qa{% endif %}{% if s.current %} current{% endif %}" style="--s:{{ s.start }};--d:{{ s.length }}">{% if s.label %}<span>{{ s.label }}</span>{% endif %}</div>
           {% endfor %}
-          <div class="now"><span>heute</span></div>
+          <div class="now"><span>{{ t.today }}</span></div>
         </div>
         <div class="ticks" aria-hidden="true"></div>
         <ol class="years" style="--n:{{ timeline.years | length }}" aria-hidden="true">{% for y in timeline.years %}<li>{{ y }}</li>{% endfor %}</ol>
       </div>
     </div>
-    <p class="legend" aria-hidden="true"><span><i></i>Entwicklung und Daten</span><span><i class="qa"></i>Qualität und Test</span><span><i class="cur"></i>Aktuell</span></p>
+    <p class="legend" aria-hidden="true"><span><i></i>{{ t.legend_dev }}</span><span><i class="qa"></i>{{ t.legend_qa }}</span><span><i class="cur"></i>{{ t.legend_now }}</span></p>
 
     <div class="timeline">
       {% for e in site.experience if e.story %}
       <article>
-        <p class="date">{{ e.period | replace(" – ", " bis ") }}<br><span>{{ e.place }}</span></p>
+        <p class="date">{{ e.period | replace(" – ", t.until) }}<br><span>{{ e.place }}</span></p>
         <div>
           <h3>{{ e.role }}</h3>
           <p class="company">{{ e.company }}{% if e.area %} · {{ e.area }}{% endif %}</p>
@@ -194,10 +194,10 @@
       </article>
       {% endfor %}
     </div>
-    <h3 class="earlier-head">Frühere Stationen</h3>
+    <h3 class="earlier-head">{{ t.earlier }}</h3>
     <ul class="earlier">
       {% for e in site.experience if not e.story %}
-      <li><span class="date">{{ e.period | replace(" – ", " bis ") }}</span><span><b>{{ e.role }}</b>, {{ e.company }}, {{ e.place }}{% if e.summary %}<br><small>{{ e.summary }}</small>{% endif %}</span></li>
+      <li><span class="date">{{ e.period | replace(" – ", t.until) }}</span><span><b>{{ e.role }}</b>, {{ e.company }}, {{ e.place }}{% if e.summary %}<br><small>{{ e.summary }}</small>{% endif %}</span></li>
       {% endfor %}
     </ul>
     <p class="study-note">{{ site.study_note }}</p>
@@ -206,15 +206,15 @@
 
 <section class="section soft" id="ausbildung">
   <div class="container">
-    <p class="kicker">Ausbildung</p>
-    <h2>Studium und Zertifikate</h2>
+    <p class="kicker">{{ t.nav_education }}</p>
+    <h2>{{ t.education_h2 }}</h2>
     <div class="education-grid">
       <div class="degrees">
       {% for e in site.education %}
       <div class="education-card"><p class="date">{{ e.period }}</p><h3>{{ e.degree }}</h3><p>{{ e.school }}</p></div>
       {% endfor %}
       </div>
-      <div class="education-card"><p class="date">Zertifikate</p><ul class="cert-list">{% for c in site.certifications %}<li>{{ c.name | replace(" · ", ", ") }} <span>{{ c.issuer }}, {{ c.year }}</span></li>{% endfor %}</ul></div>
+      <div class="education-card"><p class="date">{{ t.certificates }}</p><ul class="cert-list">{% for c in site.certifications %}<li>{{ c.name | replace(" · ", ", ") }} <span>{{ c.issuer }}, {{ c.year }}</span></li>{% endfor %}</ul></div>
     </div>
   </div>
 </section>
@@ -223,13 +223,13 @@
   <div class="container">
     <div class="contact-panel">
       <div>
-        <p class="kicker">Kontakt</p>
-        <h2>Kontakt aufnehmen</h2>
-        <p>Offen für Stellen in KI, Data Engineering, Data Science und BI, ab sofort in Vollzeit, in Deutschland und Österreich. Den Lebenslauf schicke ich gern per E-Mail.</p>
+        <p class="kicker">{{ t.nav_contact }}</p>
+        <h2>{{ t.contact_h2 }}</h2>
+        <p>{{ t.contact_p }}</p>
         <p class="contact-email"><a href="mailto:{{ person.email }}">{{ person.email }}</a></p>
       </div>
       <div class="contact-buttons">
-        <a class="button primary" href="mailto:{{ person.email }}">E-Mail</a>
+        <a class="button primary" href="mailto:{{ person.email }}">{{ t.email }}</a>
         <a class="button secondary" href="{{ person.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
         <a class="button secondary" href="{{ person.github }}" target="_blank" rel="noopener">GitHub</a>
       </div>

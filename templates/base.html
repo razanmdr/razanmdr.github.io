@@ -1,33 +1,43 @@
 <!DOCTYPE html>
-<html lang="de" class="no-js">
+<html lang="{{ lang }}" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ person.name }}, {{ person.role }} in Jena{% endblock %}</title>
   <meta name="description" content="{% block desc %}{{ person.intro }}{% endblock %}">
   <meta property="og:title" content="{{ self.title() }}">
-  <meta property="og:description" content="{% block ogdesc %}{{ person.tagline }} M.Sc. E-Commerce (Data/AI), EAH Jena, Werkstudent bei JENOPTIK, Siemens Energy und NT AG.{% endblock %}">
+  <meta property="og:description" content="{% block ogdesc %}{{ person.tagline }} {{ t.og_desc }}{% endblock %}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ site.base_url }}">
+  <meta property="og:url" content="{{ site.base_url }}/{% if lang != 'de' %}{{ lang }}/{% endif %}{{ page }}">
+  <meta property="og:locale" content="{{ {'de': 'de_DE', 'en': 'en_US', 'id': 'id_ID'}[lang] }}">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#102a43">
+  {% for a in alternates %}
+  <link rel="alternate" hreflang="{{ a.lang }}" href="{{ site.base_url }}{{ a.href }}">
+  {% endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ site.base_url }}{{ alternates[0].href }}">
   <link rel="stylesheet" href="{{ root }}static/css/style.css?v={{ asset_v }}">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23102a43'/><text x='50' y='66' font-size='46' font-family='sans-serif' font-weight='800' fill='%2347d4c0' text-anchor='middle'>DR</text></svg>">
   <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <a class="skip-link" href="#main">{{ t.skip }}</a>
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="{{ root }}" aria-label="{{ person.name }}, Startseite"><span class="brand-mark">DR</span>{{ person.name }}</a>
-      <button type="button" class="menu-button" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menü</button>
-      <nav class="site-nav" id="nav-links" aria-label="Hauptnavigation">
-        <a href="{{ root }}#ueber-mich">Über mich</a>
-        <a href="{{ root }}#kenntnisse">Kenntnisse</a>
-        <a href="{{ root }}#projekte">Projekte</a>
-        <a href="{{ root }}#werdegang">Werdegang</a>
-        <a href="{{ root }}#ausbildung">Ausbildung</a>
-        <a class="nav-cta" href="{{ root }}#kontakt">Kontakt</a>
+      <a class="brand" href="{{ home }}" aria-label="{{ person.name }}, {{ t.home }}"><span class="brand-mark">DR</span><span><span class="brand-first">{{ person.name.rsplit(" ", 2)[0] }} </span>{{ person.name.split(" ", 1)[1] if person.name.count(" ") >= 2 else person.name }}</span></a>
+      <div class="lang-switch" role="group" aria-label="{{ t.lang_label }}">
+        {% for a in alternates %}
+        <a href="{{ a.href }}" hreflang="{{ a.lang }}" lang="{{ a.lang }}" title="{{ a.name }}"{% if a.lang == lang %} aria-current="true"{% endif %}>{{ a.label }}</a>
+        {% endfor %}
+      </div>
+      <button type="button" class="menu-button" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">{{ t.menu }}</button>
+      <nav class="site-nav" id="nav-links" aria-label="{{ t.nav_label }}">
+        <a href="{{ home }}#ueber-mich">{{ t.nav_about }}</a>
+        <a href="{{ home }}#kenntnisse">{{ t.nav_skills }}</a>
+        <a href="{{ home }}#projekte">{{ t.nav_projects }}</a>
+        <a href="{{ home }}#werdegang">{{ t.nav_career }}</a>
+        <a href="{{ home }}#ausbildung">{{ t.nav_education }}</a>
+        <a class="nav-cta" href="{{ home }}#kontakt">{{ t.nav_contact }}</a>
       </nav>
     </div>
   </header>
@@ -35,8 +45,9 @@
   <main id="main">{% block main %}{% endblock %}</main>
 
   <footer>
-    <div class="container footer-inner"><p>© 2026 {{ person.name }}, Jena</p><p>Statische Seite aus Python und Jinja2. Keine Cookies, kein Tracking, keine externen Schriften.</p></div>
+    <div class="container footer-inner"><p>© 2026 {{ person.name }}, Jena</p><p>{{ t.footer }}</p></div>
   </footer>
+  <script>window.I18N = {{ {"menu": t.menu, "close": t.close, "more": t.more_read, "less": t.less} | tojson }};</script>
   <script src="{{ root }}static/js/main.js?v={{ asset_v }}"></script>
 </body>
 </html>
