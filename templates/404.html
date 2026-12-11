@@ -1,12 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Seite nicht gefunden · Page not found · Halaman tidak ditemukan{% endblock %}
+{% block title %}Seite nicht gefunden · Page not found{% endblock %}
 {% block main %}
 <section class="section notfound">
   <div class="wrap">
     <h1>Diese Seite gibt es nicht.</h1>
     <p>Vielleicht ein alter Link. Die Projekte stehen auf der Startseite.</p>
     <p lang="en">This page does not exist. The projects are on the <a href="/en/">English home page</a>.</p>
-    <p lang="id">Halaman ini tidak ada. Proyek-proyek ada di <a href="/id/">beranda berbahasa Indonesia</a>.</p>
     <div class="cta"><a class="btn primary" href="{{ site.base_url }}/">Zur Startseite</a></div>
   </div>
 </section>

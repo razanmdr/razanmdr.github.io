@@ -9,7 +9,7 @@
   <meta property="og:description" content="{% block ogdesc %}{{ person.tagline }} {{ t.og_desc }}{% endblock %}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ site.base_url }}/{% if lang != 'de' %}{{ lang }}/{% endif %}{{ page }}">
-  <meta property="og:locale" content="{{ {'de': 'de_DE', 'en': 'en_US', 'id': 'id_ID'}[lang] }}">
+  <meta property="og:locale" content="{{ {'de': 'de_DE', 'en': 'en_US'}[lang] }}">
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#102a43">
   {% for a in alternates %}

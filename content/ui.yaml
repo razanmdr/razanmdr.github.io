@@ -1,102 +1,102 @@
 # Fixed texts of the templates, per language. {n} and {y} are replaced at build time.
-lang_name: {de: "Deutsch", en: "English", id: "Bahasa Indonesia"}
-lang_label: {de: "Sprache", en: "Language", id: "Bahasa"}
+lang_name: {de: "Deutsch", en: "English"}
+lang_label: {de: "Sprache", en: "Language"}
 
 # navigation and frame
-skip: {de: "Zum Inhalt springen", en: "Skip to content", id: "Langsung ke konten"}
-home: {de: "Startseite", en: "Home", id: "Beranda"}
-nav_label: {de: "Hauptnavigation", en: "Main navigation", id: "Navigasi utama"}
-menu: {de: "Menü", en: "Menu", id: "Menu"}
-close: {de: "Schließen", en: "Close", id: "Tutup"}
-nav_about: {de: "Über mich", en: "About", id: "Tentang saya"}
-nav_skills: {de: "Kenntnisse", en: "Skills", id: "Keahlian"}
-nav_projects: {de: "Projekte", en: "Projects", id: "Proyek"}
-nav_career: {de: "Werdegang", en: "Experience", id: "Pengalaman"}
-nav_education: {de: "Ausbildung", en: "Education", id: "Pendidikan"}
-nav_contact: {de: "Kontakt", en: "Contact", id: "Kontak"}
-footer: {de: "Statische Seite aus Python und Jinja2. Keine Cookies, kein Tracking, keine externen Schriften.", en: "Static site built with Python and Jinja2. No cookies, no tracking, no external fonts.", id: "Situs statis dari Python dan Jinja2. Tanpa cookie, tanpa pelacakan, tanpa font eksternal."}
-og_desc: {de: "M.Sc. E-Commerce (Data/AI), EAH Jena, Werkstudent bei JENOPTIK, Siemens Energy und NT AG.", en: "M.Sc. E-Commerce (Data/AI), EAH Jena; working student at JENOPTIK, Siemens Energy and NT AG.", id: "M.Sc. E-Commerce (Data/AI), EAH Jena; working student di JENOPTIK, Siemens Energy, dan NT AG."}
+skip: {de: "Zum Inhalt springen", en: "Skip to content"}
+home: {de: "Startseite", en: "Home"}
+nav_label: {de: "Hauptnavigation", en: "Main navigation"}
+menu: {de: "Menü", en: "Menu"}
+close: {de: "Schließen", en: "Close"}
+nav_about: {de: "Über mich", en: "About"}
+nav_skills: {de: "Kenntnisse", en: "Skills"}
+nav_projects: {de: "Projekte", en: "Projects"}
+nav_career: {de: "Werdegang", en: "Experience"}
+nav_education: {de: "Ausbildung", en: "Education"}
+nav_contact: {de: "Kontakt", en: "Contact"}
+footer: {de: "Statische Seite aus Python und Jinja2. Keine Cookies, kein Tracking, keine externen Schriften.", en: "Static site built with Python and Jinja2. No cookies, no tracking, no external fonts."}
+og_desc: {de: "M.Sc. E-Commerce (Data/AI), EAH Jena, Werkstudent bei JENOPTIK, Siemens Energy und NT AG.", en: "M.Sc. E-Commerce (Data/AI), EAH Jena; working student at JENOPTIK, Siemens Energy and NT AG."}
 
 # hero and profile card
-hero_status: {de: "Ab sofort verfügbar, Vollzeit · Jena, offen für Deutschland und Österreich", en: "Available now, full-time · Jena, open to Germany and Austria", id: "Siap bekerja penuh waktu sekarang · Jena, terbuka untuk Jerman dan Austria"}
-hero_h1: {de: "AI & Data Engineer mit", en: "AI & Data Engineer with a", id: "AI & Data Engineer dengan"}
-hero_h1_em: {de: "QA-Hintergrund", en: "QA background", id: "latar belakang QA"}
-btn_projects: {de: "Projekte ansehen", en: "View projects", id: "Lihat proyek"}
-btn_email: {de: "E-Mail schreiben", en: "Send an email", id: "Kirim email"}
-profile: {de: "Kurzprofil", en: "Profile", id: "Profil singkat"}
-photo_alt: {de: "Porträt von", en: "Portrait of", id: "Foto"}
-stat_jobs: {de: "3 Werkstudentenstellen in Deutschland", en: "3 working-student roles in Germany", id: "3 posisi working student di Jerman"}
-stat_degree_sub: {de: "EAH Jena, Abschluss 03/2027, nur noch Masterarbeit", en: "EAH Jena, graduating 03/2027, only the thesis left", id: "EAH Jena, lulus 03/2027, tinggal tesis"}
-stat_projects: {de: "{n} Projekte im Portfolio", en: "{n} projects in the portfolio", id: "{n} proyek di portofolio"}
-stat_projects_sub: {de: "{n} davon als Case Study mit Kennzahl", en: "{n} of them as case studies with a key figure", id: "{n} di antaranya studi kasus dengan angka hasil"}
-avail: {de: "Deutsch C1 · Englisch C1 · ISTQB", en: "German C1 · English C1 · ISTQB", id: "Jerman C1 · Inggris C1 · ISTQB"}
-avail_sub: {de: "Lebenslauf auf Anfrage per E-Mail", en: "CV on request by email", id: "CV dikirim lewat email jika diminta"}
+hero_status: {de: "Ab sofort verfügbar, Vollzeit · Jena, offen für Deutschland und Österreich", en: "Available now, full-time · Jena, open to Germany and Austria"}
+hero_h1: {de: "AI & Data Engineer mit", en: "AI & Data Engineer with a"}
+hero_h1_em: {de: "QA-Hintergrund", en: "QA background"}
+btn_projects: {de: "Projekte ansehen", en: "View projects"}
+btn_email: {de: "E-Mail schreiben", en: "Send an email"}
+profile: {de: "Kurzprofil", en: "Profile"}
+photo_alt: {de: "Porträt von", en: "Portrait of"}
+stat_jobs: {de: "3 Werkstudentenstellen in Deutschland", en: "3 working-student roles in Germany"}
+stat_degree_sub: {de: "EAH Jena, Abschluss 03/2027, nur noch Masterarbeit", en: "EAH Jena, graduating 03/2027, only the thesis left"}
+stat_projects: {de: "{n} Projekte im Portfolio", en: "{n} projects in the portfolio"}
+stat_projects_sub: {de: "{n} davon als Case Study mit Kennzahl", en: "{n} of them as case studies with a key figure"}
+avail: {de: "Deutsch C1 · Englisch C1 · ISTQB", en: "German C1 · English C1 · ISTQB"}
+avail_sub: {de: "Lebenslauf auf Anfrage per E-Mail", en: "CV on request by email"}
 
 # about
-about_p1: {de: "Ich komme aus der Softwarequalität: Bei Siemens Energy, JENOPTIK und der NT AG habe ich Anwendungen getestet und Tests automatisiert, von Produktions- und Wartungssoftware bis zu Banking-Anwendungen. Daraus ist mein Blick auf Daten und KI entstanden: Ein System ist erst nützlich, wenn man ihm vertrauen kann.", en: "I come from software quality: at Siemens Energy, JENOPTIK and NT AG I tested applications and automated tests, from production and maintenance software to banking applications. That shaped how I look at data and AI: a system is only useful once you can trust it.", id: "Saya berasal dari dunia kualitas perangkat lunak: di Siemens Energy, JENOPTIK, dan NT AG saya menguji aplikasi dan mengotomatiskan pengujian, mulai dari software produksi dan perawatan hingga aplikasi perbankan. Dari situ terbentuk cara pandang saya terhadap data dan AI: sebuah sistem baru berguna kalau bisa dipercaya."}
-about_p2: {de: "Bei JENOPTIK habe ich in meiner Bachelorarbeit einen Echtzeit-Liefermonitor auf SAP S/4HANA gebaut. In meiner Masterarbeit messe ich, wie zuverlässig LLM-Agents im E-Commerce das richtige Tool wählen, auf Deutsch und auf Englisch.", en: "For my bachelor's thesis at JENOPTIK I built a real-time delivery monitor on SAP S/4HANA. In my master's thesis I measure how reliably LLM agents in e-commerce choose the right tool, in German and in English.", id: "Untuk skripsi S1 di JENOPTIK, saya membangun monitor pengiriman real-time di SAP S/4HANA. Dalam tesis S2, saya mengukur seberapa andal agen LLM di e-commerce memilih tool yang tepat, dalam bahasa Jerman dan Inggris."}
-interests: {de: "Interessen", en: "Interests", id: "Minat"}
+about_p1: {de: "Ich komme aus der Softwarequalität: Bei Siemens Energy, JENOPTIK und der NT AG habe ich Anwendungen getestet und Tests automatisiert, von Produktions- und Wartungssoftware bis zu Banking-Anwendungen. Daraus ist mein Blick auf Daten und KI entstanden: Ein System ist erst nützlich, wenn man ihm vertrauen kann.", en: "I come from software quality: at Siemens Energy, JENOPTIK and NT AG I tested applications and automated tests, from production and maintenance software to banking applications. That shaped how I look at data and AI: a system is only useful once you can trust it."}
+about_p2: {de: "Bei JENOPTIK habe ich in meiner Bachelorarbeit einen Echtzeit-Liefermonitor auf SAP S/4HANA gebaut. In meiner Masterarbeit messe ich, wie zuverlässig LLM-Agents im E-Commerce das richtige Tool wählen, auf Deutsch und auf Englisch.", en: "For my bachelor's thesis at JENOPTIK I built a real-time delivery monitor on SAP S/4HANA. In my master's thesis I measure how reliably LLM agents in e-commerce choose the right tool, in German and in English."}
+interests: {de: "Interessen", en: "Interests"}
 
 # skills
-skills_h2: {de: "Womit ich arbeite", en: "What I work with", id: "Yang saya gunakan"}
-languages_h3: {de: "Sprachen", en: "Languages", id: "Bahasa"}
+skills_h2: {de: "Womit ich arbeite", en: "What I work with"}
+languages_h3: {de: "Sprachen", en: "Languages"}
 
 # projects
-projects_h2: {de: "Ausgewählte Projekte", en: "Selected projects", id: "Proyek pilihan"}
-projects_lead: {de: "Von der Masterarbeit über Data Engineering bis zu Machine Learning und Analytics. Kennzahlen stammen aus Notebooks, Modellen und Nutzertests; wo es keine gibt, steht keine.", en: "From my master's thesis to data engineering, machine learning and analytics. Figures come from notebooks, models and user tests; where there are none, none are shown.", id: "Dari tesis S2 hingga data engineering, machine learning, dan analitik. Angka berasal dari notebook, model, dan uji pengguna; kalau tidak ada angkanya, tidak ditampilkan."}
-thesis_meta: {de: "Masterarbeit · EAH Jena · Abschluss 03/2027", en: "Master's thesis · EAH Jena · due 03/2027", id: "Tesis S2 · EAH Jena · selesai 03/2027"}
-fact_cases: {de: "Testfälle", en: "Test cases", id: "Kasus uji"}
-fact_measured: {de: "Gemessen", en: "Measured", id: "Yang diukur"}
-fact_measured_val: {de: "Tool-Auswahl und Parameter", en: "Tool choice and parameters", id: "Pemilihan tool dan parameter"}
-fact_supervision: {de: "Betreuung", en: "Supervisor", id: "Pembimbing"}
-thesis_link: {de: "Zum Studiendesign →", en: "See the study design →", id: "Lihat desain penelitian →"}
-testcase_h: {de: "Ein Testfall", en: "One test case", id: "Contoh kasus uji"}
-toggle_label: {de: "Sprache der Tool-Beschreibung", en: "Language of the tool description", id: "Bahasa deskripsi tool"}
-query_label: {de: "Anfrage im Shop", en: "Shop query (German)", id: "Pertanyaan di toko (bahasa Jerman)"}
-desc_label: {de: "Tool-Beschreibung, die das Modell sieht", en: "Tool description the model sees", id: "Deskripsi tool yang dilihat model"}
-expected_call: {de: "Erwarteter Aufruf", en: "Expected call", id: "Pemanggilan yang diharapkan"}
-testcase_foot: {de: "Illustratives Beispiel. Gemessen wird, ob das Modell dieses Tool wählt und die markierten Werte richtig füllt.", en: "Illustrative example. The benchmark measures whether the model picks this tool and fills the highlighted values correctly.", id: "Contoh ilustrasi. Yang diukur: apakah model memilih tool ini dan mengisi nilai yang ditandai dengan benar."}
-case_study: {de: "Case Study", en: "Case study", id: "Studi kasus"}
-internal: {de: "Intern, kein öffentlicher Code", en: "Internal, no public code", id: "Internal, kode tidak publik"}
-more_projects: {de: "{n} weitere Projekte", en: "{n} more projects", id: "{n} proyek lainnya"}
-filter_label: {de: "Nach Bereich filtern", en: "Filter by area", id: "Filter per bidang"}
-filter_all: {de: "Alle", en: "All", id: "Semua"}
-uni_project: {de: "Hochschulprojekt", en: "University project", id: "Proyek kampus"}
-show_all: {de: "Alle {n} Projekte zeigen", en: "Show all {n} projects", id: "Tampilkan semua {n} proyek"}
-lab_h: {de: "Im Browser ausprobieren", en: "Try it in the browser", id: "Coba langsung di browser"}
-one_or_two: {de: "Ein oder zwei", en: "One or two", id: "Satu atau dua"}
-ui_english: {de: " Oberfläche auf Englisch.", en: "", id: " Tampilan dalam bahasa Inggris."}
+projects_h2: {de: "Ausgewählte Projekte", en: "Selected projects"}
+projects_lead: {de: "Von der Masterarbeit über Data Engineering bis zu Machine Learning und Analytics. Kennzahlen stammen aus Notebooks, Modellen und Nutzertests; wo es keine gibt, steht keine.", en: "From my master's thesis to data engineering, machine learning and analytics. Figures come from notebooks, models and user tests; where there are none, none are shown."}
+thesis_meta: {de: "Masterarbeit · EAH Jena · Abschluss 03/2027", en: "Master's thesis · EAH Jena · due 03/2027"}
+fact_cases: {de: "Testfälle", en: "Test cases"}
+fact_measured: {de: "Gemessen", en: "Measured"}
+fact_measured_val: {de: "Tool-Auswahl und Parameter", en: "Tool choice and parameters"}
+fact_supervision: {de: "Betreuung", en: "Supervisor"}
+thesis_link: {de: "Zum Studiendesign →", en: "See the study design →"}
+testcase_h: {de: "Ein Testfall", en: "One test case"}
+toggle_label: {de: "Sprache der Tool-Beschreibung", en: "Language of the tool description"}
+query_label: {de: "Anfrage im Shop", en: "Shop query (German)"}
+desc_label: {de: "Tool-Beschreibung, die das Modell sieht", en: "Tool description the model sees"}
+expected_call: {de: "Erwarteter Aufruf", en: "Expected call"}
+testcase_foot: {de: "Illustratives Beispiel. Gemessen wird, ob das Modell dieses Tool wählt und die markierten Werte richtig füllt.", en: "Illustrative example. The benchmark measures whether the model picks this tool and fills the highlighted values correctly."}
+case_study: {de: "Case Study", en: "Case study"}
+internal: {de: "Intern, kein öffentlicher Code", en: "Internal, no public code"}
+more_projects: {de: "{n} weitere Projekte", en: "{n} more projects"}
+filter_label: {de: "Nach Bereich filtern", en: "Filter by area"}
+filter_all: {de: "Alle", en: "All"}
+uni_project: {de: "Hochschulprojekt", en: "University project"}
+show_all: {de: "Alle {n} Projekte zeigen", en: "Show all {n} projects"}
+lab_h: {de: "Im Browser ausprobieren", en: "Try it in the browser"}
+one_or_two: {de: "Ein oder zwei", en: "One or two"}
+ui_english: {de: " Oberfläche auf Englisch.", en: ""}
 
 # experience
-career_h2: {de: "Berufserfahrung", en: "Work experience", id: "Pengalaman kerja"}
-career_sub: {de: "Jeder Balken zeigt die echte Dauer, von {y} bis heute.", en: "Each bar shows the real duration, from {y} until today.", id: "Setiap batang menunjukkan durasi sebenarnya, dari {y} sampai sekarang."}
-ruler_label: {de: "Zeitstrahl der beruflichen Stationen von {y} bis heute", en: "Timeline of positions from {y} until today", id: "Garis waktu posisi kerja dari {y} sampai sekarang"}
-today: {de: "heute", en: "today", id: "sekarang"}
-legend_dev: {de: "Entwicklung und Daten", en: "Development and data", id: "Pengembangan dan data"}
-legend_qa: {de: "Qualität und Test", en: "Quality and testing", id: "Kualitas dan pengujian"}
-legend_now: {de: "Aktuell", en: "Current", id: "Saat ini"}
-until: {de: " bis ", en: " to ", id: " – "}
-earlier: {de: "Frühere Stationen", en: "Earlier positions", id: "Posisi sebelumnya"}
+career_h2: {de: "Berufserfahrung", en: "Work experience"}
+career_sub: {de: "Jeder Balken zeigt die echte Dauer, von {y} bis heute.", en: "Each bar shows the real duration, from {y} until today."}
+ruler_label: {de: "Zeitstrahl der beruflichen Stationen von {y} bis heute", en: "Timeline of positions from {y} until today"}
+today: {de: "heute", en: "today"}
+legend_dev: {de: "Entwicklung und Daten", en: "Development and data"}
+legend_qa: {de: "Qualität und Test", en: "Quality and testing"}
+legend_now: {de: "Aktuell", en: "Current"}
+until: {de: " bis ", en: " to "}
+earlier: {de: "Frühere Stationen", en: "Earlier positions"}
 
 # education and contact
-education_h2: {de: "Studium und Zertifikate", en: "Studies and certificates", id: "Kuliah dan sertifikat"}
-certificates: {de: "Zertifikate", en: "Certificates", id: "Sertifikat"}
-contact_h2: {de: "Kontakt aufnehmen", en: "Get in touch", id: "Hubungi saya"}
-contact_p: {de: "Offen für Stellen in KI, Data Engineering, Data Science und BI, ab sofort in Vollzeit, in Deutschland und Österreich. Den Lebenslauf schicke ich gern per E-Mail.", en: "Open to full-time roles in AI, data engineering, data science and BI, starting now, in Germany and Austria. I am happy to send my CV by email.", id: "Terbuka untuk posisi penuh waktu di AI, data engineering, data science, dan BI, mulai sekarang, di Jerman dan Austria. CV saya kirimkan lewat email."}
-email: {de: "E-Mail", en: "Email", id: "Email"}
+education_h2: {de: "Studium und Zertifikate", en: "Studies and certificates"}
+certificates: {de: "Zertifikate", en: "Certificates"}
+contact_h2: {de: "Kontakt aufnehmen", en: "Get in touch"}
+contact_p: {de: "Offen für Stellen in KI, Data Engineering, Data Science und BI, ab sofort in Vollzeit, in Deutschland und Österreich. Den Lebenslauf schicke ich gern per E-Mail.", en: "Open to full-time roles in AI, data engineering, data science and BI, starting now, in Germany and Austria. I am happy to send my CV by email."}
+email: {de: "E-Mail", en: "Email"}
 
 # project page
-back: {de: "Zurück zur Übersicht", en: "Back to overview", id: "Kembali ke daftar"}
-result: {de: "Ergebnis", en: "Result", id: "Hasil"}
-models_h2: {de: "Accuracy der fünf Modelle", en: "Accuracy of the five models", id: "Akurasi kelima model"}
-models_caption: {de: "Testmenge mit 2.775 Tweets. Die Achse beginnt bei 50 %.", en: "Test set of 2,775 tweets. The axis starts at 50%.", id: "Data uji berisi 2.775 tweet. Sumbu dimulai dari 50%."}
-flow_h: {de: "Ablauf", en: "How it works", id: "Alur kerja"}
-case_context: {de: "Kontext", en: "Context", id: "Konteks"}
-case_question: {de: "Fragestellung", en: "Research question", id: "Pertanyaan penelitian"}
-case_approach: {de: "Vorgehen", en: "Approach", id: "Pendekatan"}
-case_outcome: {de: "Ergebnis", en: "Outcome", id: "Hasil"}
-case_status: {de: "Status", en: "Status", id: "Status"}
-ask_project: {de: "Fragen zum Projekt", en: "Questions about the project", id: "Tanya soal proyek ini"}
-real_output: {de: "Echter Analyse-Output", en: "Actual analysis output", id: "Output analisis asli"}
-more_read: {de: "Mehr lesen", en: "Read more", id: "Baca selengkapnya"}
-less: {de: "Weniger", en: "Less", id: "Lebih sedikit"}
+back: {de: "Zurück zur Übersicht", en: "Back to overview"}
+result: {de: "Ergebnis", en: "Result"}
+models_h2: {de: "Accuracy der fünf Modelle", en: "Accuracy of the five models"}
+models_caption: {de: "Testmenge mit 2.775 Tweets. Die Achse beginnt bei 50 %.", en: "Test set of 2,775 tweets. The axis starts at 50%."}
+flow_h: {de: "Ablauf", en: "How it works"}
+case_context: {de: "Kontext", en: "Context"}
+case_question: {de: "Fragestellung", en: "Research question"}
+case_approach: {de: "Vorgehen", en: "Approach"}
+case_outcome: {de: "Ergebnis", en: "Outcome"}
+case_status: {de: "Status", en: "Status"}
+ask_project: {de: "Fragen zum Projekt", en: "Questions about the project"}
+real_output: {de: "Echter Analyse-Output", en: "Actual analysis output"}
+more_read: {de: "Mehr lesen", en: "Read more"}
+less: {de: "Weniger", en: "Less"}

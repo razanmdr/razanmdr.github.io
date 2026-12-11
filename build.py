@@ -18,7 +18,7 @@ ROOT = Path(__file__).parent
 OUT = ROOT / "_site"
 
 # German is the source language and lives at /; the others get /<lang>/
-LANGS = ["de", "en", "id"]
+LANGS = ["de", "en"]
 
 CATEGORIES = {
     "de": "Data Engineering & BI",
@@ -94,7 +94,7 @@ def career_timeline(experience):
 
     def month(s):
         s = s.strip()
-        if s.lower() in ("heute", "present", "sekarang"):
+        if s.lower() in ("heute", "present"):
             return now
         m, y = s.split(".")
         return int(y) * 12 + int(m) - 1
