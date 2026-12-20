@@ -68,7 +68,7 @@ site:
       story: >-
         My goal was to give the maintenance team a clear view of the service work due
         each week and to make sure its applications run reliably on laptops and iPads.
-        In 15 months (07/2022–09/2023) I built a CRUD application that shows which items
+        In 15 months (07/2022–09/2023) I built a CRUD application in C# and .NET that shows which items
         are due for service in the current week. I tested production and maintenance
         applications functionally and non-functionally, including a new application
         that a third-party vendor developed for Siemens Energy, and automated recurring

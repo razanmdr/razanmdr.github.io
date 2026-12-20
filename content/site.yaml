@@ -110,12 +110,12 @@ experience:
     bullets:
       - "Funktionale und nicht-funktionale Tests"
       - "Testautomatisierung mit Selenium"
-      - "CRUD-Anwendung für die Wochenplanung anstehender Wartungen"
+      - "CRUD-Anwendung (C#, .NET) für die Wochenplanung anstehender Wartungen"
       - "Test einer neuen Anwendung eines externen Dienstleisters"
     story: >-
       Ziel war, dass die Instandhaltung auf einen Blick sieht, was in der Woche
       gewartet wird, und dass ihre Anwendungen auf Laptops und iPads zuverlässig
-      laufen. In 15 Monaten (07.2022–09.2023) habe ich eine CRUD-Anwendung gebaut, die
+      laufen. In 15 Monaten (07.2022–09.2023) habe ich eine CRUD-Anwendung mit C# und .NET gebaut, die
       zeigt, welche Wartungen in der laufenden Woche anstehen. Produktions- und
       Wartungsanwendungen habe ich funktional und nicht-funktional getestet, darunter
       eine neue Anwendung, die ein externer Dienstleister für Siemens Energy
