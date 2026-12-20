@@ -34,6 +34,7 @@ Das bestehende Repo `razanmdr/playground` bleibt unter `/playground/` erreichbar
 - Neues Projekt: Eintrag in `content/projects.yaml`. Mit `featured: true` erscheint es oben, mit einem `case:`-Block bekommt es eine eigene Seite.
 - Kennzahl auf der Karte: `metric: {value: "...", label: "..."}`.
 - Ablaufdiagramm: `flow: [Schritt 1, Schritt 2, ...]`.
+- Case Study (`case:`): `problem`, `question`, `options`, `decision`, `approach`, `outcome`, `differently`, `status` – alle optional, Reihenfolge auf der Seite wie hier.
 
 ## Sprachen
 

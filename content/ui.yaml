@@ -91,10 +91,13 @@ result: {de: "Ergebnis", en: "Result"}
 models_h2: {de: "Accuracy der fünf Modelle", en: "Accuracy of the five models"}
 models_caption: {de: "Testmenge mit 2.775 Tweets. Die Achse beginnt bei 50 %.", en: "Test set of 2,775 tweets. The axis starts at 50%."}
 flow_h: {de: "Ablauf", en: "How it works"}
-case_context: {de: "Kontext", en: "Context"}
+case_problem: {de: "Problem", en: "Problem"}
 case_question: {de: "Fragestellung", en: "Research question"}
-case_approach: {de: "Vorgehen", en: "Approach"}
-case_outcome: {de: "Ergebnis", en: "Outcome"}
+case_options: {de: "Optionen, die ich abgewogen habe", en: "Options I weighed"}
+case_decision: {de: "Entscheidung und Begründung", en: "Decision and reason"}
+case_approach: {de: "Umsetzung", en: "Implementation"}
+case_outcome: {de: "Ergebnis in Zahlen", en: "Results in numbers"}
+case_differently: {de: "Was ich heute anders machen würde", en: "One thing I would do differently"}
 case_status: {de: "Status", en: "Status"}
 ask_project: {de: "Fragen zum Projekt", en: "Questions about the project"}
 real_output: {de: "Echter Analyse-Output", en: "Actual analysis output"}

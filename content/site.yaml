@@ -58,12 +58,13 @@ experience:
       - "Tests in CI/CD-Pipelines integriert"
       - "Ergänzende manuelle Fachtests und Qualitätsreporting"
     story: >-
-      Zwölf Monate lang habe ich bei der NT AG die Testautomatisierung für
-      Banking-Anwendungen vorangetrieben. Für über 50 Customer Journeys habe ich
-      Testszenarien entworfen und daraus automatisierte End-to-End-Tests mit
-      Playwright und TypeScript gebaut. Die Tests laufen in den CI/CD-Pipelines;
-      manuelle Fachtests habe ich ergänzend dort eingesetzt, wo Automatisierung nicht
-      sinnvoll war, und die Ergebnisse im Qualitätsreporting aufbereitet.
+      Ziel war, die Regressionstests für Banking-Anwendungen unabhängig von
+      manuellen Durchläufen zu machen. In 12 Monaten (01–12.2025) habe ich für über
+      50 Customer Journeys Testszenarien entworfen und als End-to-End-Tests mit
+      Playwright und TypeScript automatisiert. Die Tests laufen in den
+      CI/CD-Pipelines, damit Fehler vor dem Release auffallen. Wo Automatisierung
+      nicht sinnvoll war, habe ich manuell fachlich getestet und die Ergebnisse im
+      Qualitätsreporting aufbereitet.
   - period: "06.2024 – 09.2024"
     role: "Werkstudent Data Science (Bachelorarbeit)"
     company: "JENOPTIK"
@@ -75,11 +76,11 @@ experience:
       - "Live-Dashboards in SAP Analytics Cloud aufgebaut"
       - "Performance- und Lasttests sowie Schulungen der Anwender"
     story: >-
-      In vier Monaten habe ich als Bachelorarbeit für das Team SCM Logistics &
-      Processes einen Echtzeit-Liefermonitor gebaut. Die Daten kommen über ABAP CDS
-      Views direkt aus SAP S/4HANA, die Dashboards in SAP Analytics Cloud zeigen den
-      Lieferstatus live statt in Batch-Reports. Abschließend habe ich Performance- und
-      Lasttests durchgeführt und die Anwender geschult.
+      Ziel war, dass das Team SCM Logistics & Processes den Lieferstatus live sieht
+      statt erst im nächsten Batch-Report. In 4 Monaten (06–09.2024) habe ich dafür
+      als Bachelorarbeit ABAP CDS Views direkt auf SAP S/4HANA modelliert und
+      Live-Dashboards in SAP Analytics Cloud gebaut. Abschließend habe ich
+      Performance- und Lasttests durchgeführt und die Anwender geschult.
   - period: "10.2023 – 05.2024"
     role: "Werkstudent Software- & Anwendungstest"
     company: "JENOPTIK"
@@ -91,9 +92,12 @@ experience:
       - "Tests für RFID-basierte Login-Karten"
       - "Unterstützung der MDM-Integration (Intune / Azure AD) und technische Dokumentation"
     story: >-
-      Acht Monate lang habe ich Anwendungen gerätenah auf über 50 iOS-Geräten getestet
-      und RFID-basierte Login-Karten geprüft. Außerdem habe ich die MDM-Integration
-      mit Intune und Azure AD unterstützt und technisch dokumentiert.
+      Ziel war, dass Anwendungen und der Login per RFID-Karte auf den iOS-Geräten im
+      Betrieb zuverlässig funktionieren. In 8 Monaten (10.2023–05.2024) habe ich die
+      Anwendungen gerätenah auf über 50 iOS-Geräten getestet und die RFID-basierten
+      Login-Karten geprüft. Parallel habe ich die Einbindung der Geräte ins Mobile
+      Device Management mit Intune und Azure AD unterstützt und technisch
+      dokumentiert, damit das Team die Einrichtung selbst wiederholen kann.
   - period: "07.2022 – 09.2023"
     role: "Werkstudent Softwareentwicklung & Quality Assurance"
     company: "Siemens Energy"
@@ -105,11 +109,12 @@ experience:
       - "Testautomatisierung mit Selenium"
       - ".NET-Anwendung zur Automatisierung von Test- und Supportprozessen"
     story: >-
-      15 Monate lang habe ich Produktions- und Wartungsanwendungen der Instandhaltung
-      funktional und nicht-funktional getestet, auch auf Laptops und iPads.
-      Wiederkehrende Testfälle habe ich mit Selenium automatisiert, und für
-      wiederkehrende Test- und Supportprozesse habe ich eine .NET-Anwendung
-      entwickelt, die diese Abläufe automatisiert.
+      Ziel war, dass die Produktions- und Wartungsanwendungen der Instandhaltung auf
+      Laptops und iPads zuverlässig laufen, mit weniger manuellem Testaufwand. In 15
+      Monaten (07.2022–09.2023) habe ich sie funktional und nicht-funktional
+      getestet. Wiederkehrende Testfälle habe ich mit Selenium automatisiert, und ich
+      habe eine .NET-Anwendung entwickelt, die wiederkehrende Test- und
+      Supportabläufe automatisch ausführt.
   - period: "04.2021 – 10.2021"
     role: "Softwareentwickler (Praktikum)"
     company: "PT. Halotec Indonesia"

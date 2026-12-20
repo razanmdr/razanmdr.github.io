@@ -18,9 +18,12 @@
   tags: ["LLM-Evaluation", "Function Calling", "Schema-Lokalisierung"]
   links: []
   case:
-    context: "LLM-Agents im E-Commerce müssen Tools zuverlässig aufrufen – etwa eine Produktsuche, eine Retoure oder eine Bestellabfrage. In Deutschland stellen Kunden ihre Fragen auf Deutsch, die Tool-Definitionen (Funktionsnamen, Beschreibungen, Parameter) sind aber meist auf Englisch geschrieben."
+    problem: "LLM-Agents im E-Commerce müssen Tools zuverlässig aufrufen – etwa eine Produktsuche, eine Retoure oder eine Bestellabfrage. In Deutschland stellen Kunden ihre Fragen auf Deutsch, die Tool-Definitionen (Funktionsnamen, Beschreibungen, Parameter) sind aber meist auf Englisch. Führt diese Sprachmischung zu falschen Tool-Aufrufen, bekommt der Kunde falsche Produkte oder eine falsch angelegte Retoure."
     question: "Wie beeinflusst die Sprache von Nutzeranfrage und Tool-Schema die Tool-Auswahl und die Parameterextraktion – und hilft es, die Tool-Beschreibungen zu übersetzen (Schema-Lokalisierung)?"
-    approach: "2×2-Design: Nutzeranfrage Deutsch oder Englisch × Tool-Schema Deutsch oder Englisch, plus eine Schema-Lokalisierung als Intervention. Benchmark mit 100 Testfällen aus mehreren Kategorien (u. a. Datenbankabfragen, Retouren, Produktinformationen). Verglichen werden API-Modelle mit einem lokal betriebenen Open-Weight-Modell. Gemessen werden die Genauigkeit der Tool-Auswahl und die Korrektheit der extrahierten Parameter."
+    options: "1) Einen öffentlichen, englischen Function-Calling-Benchmark übernehmen. 2) Nur die Nutzeranfragen ins Deutsche übersetzen. 3) Einen eigenen Benchmark bauen, in dem ich die Sprache der Anfrage und die Sprache des Schemas getrennt steuere."
+    decision: "Ich habe Option 3 gewählt. Nur wenn beide Sprachen unabhängig wechseln, kann ich den Effekt des Schemas vom Effekt der Anfrage trennen. Zusätzlich vergleiche ich API-Modelle mit einem lokal betriebenen Open-Weight-Modell, weil viele Shops Kundendaten nicht an externe Dienste geben wollen."
+    approach: "2×2-Design: Nutzeranfrage Deutsch oder Englisch × Tool-Schema Deutsch oder Englisch, plus Schema-Lokalisierung als Intervention. 100 Testfälle aus mehreren Kategorien (u. a. Datenbankabfragen, Retouren, Produktinformationen). Gemessen werden die Genauigkeit der Tool-Auswahl und die Korrektheit der extrahierten Parameter."
+    outcome: "Die Ergebnisse folgen mit der Abgabe 03/2027. Der Versuchsaufbau steht: 100 Testfälle, 4 Sprachbedingungen plus 1 Intervention, 2 Metriken je Testfall."
     example: |
       {
         "name": "search_products",
@@ -54,10 +57,13 @@
   links:
     - {label: "Code", url: "https://github.com/razanmdr/knowledge-assistant"}
   case:
-    context: "Unternehmen wollen Wissen aus Handbüchern, Datenblättern und Prozessbeschreibungen per Chat zugänglich machen, dürfen interne Daten aber nicht an öffentliche KI-Dienste geben. Dazu kommen eingescannte Dokumente, Diagramme und Monatszahlen der Abteilungen in Excel."
+    problem: "Unternehmen wollen Wissen aus Handbüchern, Datenblättern und Prozessbeschreibungen per Chat zugänglich machen, dürfen interne Daten aber nicht an öffentliche KI-Dienste geben. Dazu kommen eingescannte Dokumente, Diagramme und Monatszahlen der Abteilungen in Excel – und nicht jeder Mitarbeiter darf jedes Dokument sehen."
+    options: "1) Cloud-LLM per API, wie in meinem FinanceBot (Gemini + ChromaDB). 2) Lokale Modelle mit separater Vektordatenbank und Rechteprüfung im Python-Code nach der Suche. 3) Lokale Modelle mit PostgreSQL/pgvector und Rechtefilter direkt in der SQL-Abfrage."
+    decision: "Ich habe Option 3 gewählt. Lokale Modelle (Ollama, Qwen 2.5) halten die Daten im Haus. Der Rechtefilter in der Datenbank sorgt dafür, dass gesperrte Abschnitte das Modell gar nicht erst erreichen – eine Prüfung nach der Suche kann man vergessen. Zahlen für Berichte rechnet pandas, nicht das LLM, weil ein Sprachmodell beim Rechnen Fehler macht."
     approach: "Dokumente werden seitenweise eingelesen. Gescannte Seiten liest Tesseract-OCR, Diagramme in PDFs beschreibt ein lokales Vision-Modell (Qwen 2.5 VL). Die Abschnitte landen mit nomic-embed-text in PostgreSQL/pgvector, zusammen mit einer Zugriffsgruppe: HR-Dokumente sieht nur HR, gefiltert wird schon in der Datenbank. Antworten kommen nur aus dem gefundenen Kontext; findet das Modell nichts, sagt es das. Für Berichte rechnet pandas Summen, Veränderungen und Zielerreichung aus den Excel-Dateien, lange PDFs werden schrittweise zusammengefasst, und das Modell schreibt nur den Text."
-    outcome: "Eine Zahlenprüfung markiert jede Zahl im Berichtstext, die nicht in den Quelldaten steht. 66 Backend-Tests mit einem deterministischen Fake-LLM (Retrieval, Rechte, OCR-Routing, Berichtszahlen), echte OCR- und pgvector-Integrationstests sowie 18 Playwright-E2E-Tests; GitHub Actions führt alles und den Docker-Build bei jedem Push aus."
-    status: "Demo-Projekt mit Beispieldaten eines fiktiven Unternehmens; die Benutzerauswahl steht stellvertretend für SSO. Nächste Schritte: Streaming-Antworten, hybride Suche (BM25 + Vektoren) und ein Evaluationsset zur Messung der Antwortqualität."
+    outcome: "84 automatisierte Tests: 66 Backend-Tests mit einem deterministischen Fake-LLM (Retrieval, Rechte, OCR-Routing, Berichtszahlen) inklusive echter OCR- und pgvector-Integrationstests, dazu 18 Playwright-E2E-Tests. GitHub Actions führt alle Tests und den Docker-Build bei jedem Push aus. Eine Zahlenprüfung markiert jede Zahl im Berichtstext, die nicht in den Quelldaten steht. Keine Daten verlassen den eigenen Server."
+    differently: "Ich würde das Evaluationsset zuerst bauen: 30–50 Fragen mit erwarteter Antwort und Quelle. Die Tests beweisen, dass die Pipeline funktioniert, aber noch nicht, wie gut die Antworten sind."
+    status: "Demo-Projekt mit Beispieldaten eines fiktiven Unternehmens; die Benutzerauswahl steht stellvertretend für SSO. Nächste Schritte: Streaming-Antworten, hybride Suche (BM25 + Vektoren) und das Evaluationsset."
 
 - slug: jenoptik-liefermonitor
   visual: dashboard
@@ -74,9 +80,11 @@
   links: []
   internal: true
   case:
-    context: "Bachelorarbeit im Unternehmen. Ziel war eine Live-Sicht auf den Status der Auslieferungen."
-    approach: "Datenmodell mit ABAP CDS Views direkt auf S/4HANA, Live-Dashboards in SAP Analytics Cloud, dazu Performance- und Lasttests."
-    outcome: "Echtzeit-Liefermonitor inklusive Schulung der Anwender."
+    problem: "Das Team SCM Logistics & Processes sah den Status der Auslieferungen nur in Batch-Reports. Verzögerungen fielen erst auf, wenn der nächste Report lief."
+    options: "1) Die bestehenden Batch-Reports häufiger laufen lassen. 2) Die Daten in ein separates Data Warehouse replizieren und dort auswerten. 3) ABAP CDS Views direkt auf S/4HANA und eine Live-Verbindung zu SAP Analytics Cloud."
+    decision: "Ich habe Option 3 gewählt. Die CDS Views lesen die Daten dort, wo sie entstehen – ohne Kopie, ohne Ladezeitfenster und ohne zweites System, das jemand pflegen muss. Das Risiko war die Last auf dem Produktivsystem; deshalb habe ich Performance- und Lasttests fest eingeplant."
+    approach: "Datenmodell mit ABAP CDS Views direkt auf S/4HANA, Live-Dashboards in SAP Analytics Cloud, Performance- und Lasttests, danach Schulung der Anwender."
+    outcome: "Lieferstatus live statt per Batch-Report, umgesetzt in 4 Monaten (06–09.2024) als Bachelorarbeit, inklusive Schulung der Anwender."
     status: "Internes Projekt, Code und Daten nicht öffentlich."
 
 - slug: fraud-detection-monitor
@@ -93,9 +101,12 @@
   links:
     - {label: "Code", url: "https://github.com/razanmdr/Machine_Learning/tree/main/Monitoring%20A%20Financial%20Fraud%20Detection%20Model"}
   case:
-    context: "Bei Betrugserkennung kommen echte Labels oft erst Wochen später. Bis dahin ist unklar, ob das Modell noch gut funktioniert."
-    approach: "NannyML mit Confidence-Based Performance Estimation (CBPE), um die Leistung ohne Labels zu schätzen und Verschlechterungen früh zu erkennen."
-    outcome: "Baseline-Accuracy von 94,36 % als Referenz für das Monitoring."
+    problem: "Ein Betrugsmodell einer (fiktiven) britischen Bank wird in Produktion schlechter. Echte Labels kommen erst Wochen später – bis dahin ist unklar, ob und wann das Modell nachlässt und warum."
+    options: "1) Auf die Labels warten und die echte Accuracy berechnen. 2) Nur Feature-Drift überwachen. 3) Die Accuracy ohne Labels schätzen (CBPE) und Drift-Tests nur zur Ursachensuche einsetzen."
+    decision: "Ich habe Option 3 gewählt. Warten ist zu spät, und Drift allein sagt nicht, ob die Leistung wirklich sinkt; nicht jede Verschiebung schadet dem Modell. CBPE liefert das Signal, KS- und Chi-Quadrat-Tests zeigen danach, welche Features sich verschoben haben."
+    approach: "NannyML auf 50.207 Referenz- und 39.967 Produktionstransaktionen (11.2018–06.2019), monatliche Chunks: CBPE gegen die später berechnete echte Accuracy, Kolmogorov-Smirnov für stetige und Chi-Quadrat für kategoriale Features, dazu eine Überwachung des durchschnittlichen Transaktionsbetrags."
+    outcome: "Accuracy fällt von 94,36 % (Referenz) auf rund 91 % in April bis Juni 2019; CBPE meldet genau diese drei Monate. Die Schätzung liegt höchstens 0,5 Prozentpunkte neben der echten Accuracy (91,4–91,5 %). Stärkster Drift im kritischen Zeitraum: time_since_login_min. Im Juni 2019 liegt der durchschnittliche Betrag mit 3.069,8 über der Warngrenze von 3.021,4."
+    differently: "Ich würde neben der Accuracy auch den Recall der Betrugsklasse überwachen. Ein übersehener Betrug kostet mehr als ein Fehlalarm, und Accuracy zeigt diesen Unterschied nicht."
 
 - slug: financebot-rag
   visual: rag
@@ -111,8 +122,12 @@
   links:
     - {label: "Code", url: "https://github.com/razanmdr/AI_Proj/tree/main/finance-rag"}
   case:
-    context: "Finanzdaten liegen verteilt in PDFs, CSVs und Excel-Dateien. Antworten sollen sich auf die Dokumente stützen."
-    approach: "Dokumente werden geparst, als Embeddings in ChromaDB gespeichert und bei jeder Frage als Kontext an Gemini übergeben."
+    problem: "Finanzdaten liegen verteilt in Geschäftsberichten (PDF) und Tabellen (CSV, Excel). Ein normaler Chatbot erfindet Zahlen; Antworten sollen sich nachweisbar auf die Dokumente stützen."
+    options: "1) Ganze Dokumente in den Prompt kopieren. 2) Stichwortsuche über die Dateien. 3) Retrieval-Augmented Generation: semantische Suche über kleine Abschnitte, nur die besten Treffer gehen an das LLM."
+    decision: "Ich habe RAG gewählt. Ganze Geschäftsberichte sprengen das Kontextfenster, und Stichworte finden ‚Umsatz‘ nicht, wenn im Bericht ‚Erlöse‘ steht. PDFs teile ich in Abschnitte von etwa 500 Zeichen mit 50 Zeichen Überlappung, Tabellen in Blöcke zu 10 Zeilen, damit Zahlen mit ihrem Zeilenkontext gefunden werden."
+    approach: "PyMuPDF und pandas lesen die Dateien, Google text-embedding-004 erzeugt die Embeddings, ChromaDB speichert sie lokal. Pro Frage gehen die 5 ähnlichsten Abschnitte an Gemini 1.5 Flash; die App zeigt zu jeder Antwort die verwendeten Abschnitte mit Seite und Relevanz."
+    outcome: "3 Dateiformate, Top-5-Retrieval, Quellen zu jeder Antwort, 0 € Betriebskosten im Gemini-Free-Tier. Die Antwortqualität habe ich nicht systematisch gemessen."
+    differently: "Ich würde mit 20–30 Testfragen samt erwarteter Zahl beginnen. Ohne dieses Set weiß ich nicht, ob 500 Zeichen und Top-5 die richtige Wahl sind."
 
 - slug: sentiment-analysis
   visual: models
@@ -134,9 +149,12 @@
   links:
     - {label: "Code", url: "https://github.com/razanmdr/Sentiment-Analysis-With-Machine-Learning"}
   case:
-    context: "Tweets zur GOP-Debatte, drei Klassen: negativ, neutral, positiv. Testmenge mit 2.775 Tweets, davon rund 62 % negativ."
-    approach: "Case Folding, Entfernen von Stoppwörtern, Satzzeichen, Ziffern und Nicht-ASCII-Zeichen, danach TF-IDF. Verglichen wurden SVM, Naive Bayes, Decision Tree, Random Forest und ein Multi-Layer Perceptron."
-    outcome: "SVM erreicht mit 70 % die höchste Accuracy, knapp vor Random Forest (69 %). Die neutrale und die positive Klasse sind wegen des Klassenungleichgewichts deutlich schwerer zu erkennen; Naive Bayes sagt fast nur ‚negativ‘ voraus."
+    problem: "Tweets zur GOP-Debatte sollen automatisch als negativ, neutral oder positiv eingeordnet werden. Die Daten sind stark unausgewogen: In der Testmenge mit 2.775 Tweets sind rund 62 % negativ."
+    options: "Fünf klassische Klassifikatoren auf TF-IDF-Merkmalen: SVM, Naive Bayes, Decision Tree, Random Forest und ein Multi-Layer Perceptron – statt sich vorab auf ein Modell festzulegen."
+    decision: "Ich habe alle fünf mit derselben Vorverarbeitung und derselben Testmenge verglichen und SVM gewählt. SVM kommt mit vielen, dünn besetzten TF-IDF-Merkmalen gut zurecht und war im Vergleich am besten."
+    approach: "Case Folding, Entfernen von Stoppwörtern, Satzzeichen, Ziffern und Nicht-ASCII-Zeichen, danach TF-IDF und Training der fünf Modelle."
+    outcome: "SVM 70 %, Random Forest 69 %, MLP 66 %, Naive Bayes 65 %, Decision Tree 61 % Accuracy. Die Baseline ‚immer negativ‘ liegt bei rund 62 %; SVM ist also nur 8 Prozentpunkte besser. Naive Bayes sagt fast nur ‚negativ‘ voraus."
+    differently: "Ich würde Macro-F1 statt Accuracy als Hauptmetrik nehmen und die Klassen gewichten. Bei 62 % negativen Tweets sieht Accuracy besser aus, als das Modell bei neutralen und positiven Tweets wirklich ist."
 
 - slug: bank-debt-recovery
   visual: image
@@ -153,10 +171,13 @@
   links:
     - {label: "Code", url: "https://github.com/razanmdr/Data-Analyst/tree/master/Which-Debts-Are-Worth-the-Bank's-Effort"}
   case:
-    context: "Eine Bank setzt ab 1.000 $ erwarteter Rückzahlung eine intensivere Inkasso-Strategie ein, die pro Kunde 50 $ mehr kostet."
+    problem: "Eine Bank setzt ab 1.000 $ erwarteter Rückzahlung eine intensivere Inkasso-Strategie ein, die pro Kunde 50 $ mehr kostet. Ob sich das lohnt, war nicht belegt."
     question: "Ist der Sprung bei der tatsächlichen Rückzahlung an der Schwelle größer als die Mehrkosten?"
+    options: "1) Alle Kunden über und unter 1.000 $ vergleichen. 2) Eine Regression über alle 1.882 Konten. 3) Regression Discontinuity: nur Kunden knapp um die Schwelle vergleichen."
+    decision: "Ich habe Regression Discontinuity gewählt. Kunden mit 2.000 $ und mit 300 $ erwarteter Rückzahlung sind nicht vergleichbar; knapp um die Schwelle unterscheidet sie fast nur die Strategie. Vorher habe ich mit Balance-Tests geprüft, dass die Gruppen wirklich ähnlich sind."
     approach: "Vergleich der Kunden knapp unter und über der Schwelle (900–1.100 $, 183 Kunden): Kruskal-Wallis-Test für Alter, Chi-Quadrat-Test für Geschlecht. Danach OLS-Regression mit Indikator für ≥ 1.000 $ und ein Robustheits-Check mit engerem Fenster (950–1.050 $)."
-    outcome: "Alter (p = 0,063) und Geschlecht (p = 0,54) unterscheiden sich nicht signifikant, die Gruppen sind also vergleichbar. Die teurere Strategie bringt +278 $ pro Kunde (p < 0,001), im engeren Fenster +287 $ (p = 0,012) – deutlich mehr als die 50 $ Mehrkosten."
+    outcome: "Alter (p = 0,063) und Geschlecht (p = 0,54) unterscheiden sich nicht signifikant, die Gruppen sind also vergleichbar. Die teurere Strategie bringt +278 $ pro Kunde (p < 0,001), im engeren Fenster +287 $ (p = 0,012) – mehr als das Fünffache der 50 $ Mehrkosten."
+    differently: "Ich würde mehr als zwei Fensterbreiten testen und einen Dichtetest an der Schwelle ergänzen. So ließe sich ausschließen, dass die Bank Kunden gezielt knapp über 1.000 $ eingestuft hat."
 
 - slug: shopbot
   illustration:
@@ -253,9 +274,12 @@
   links:
     - {label: "Code", url: "https://github.com/razanmdr/Data-Analyst/tree/master/Retail-Customer-Analytics-Complete-Journey"}
   case:
-    context: "Ein Lebensmittelhändler mit stagnierendem Wachstum besitzt Transaktions-, Demografie- und Kampagnendaten, nutzt sie aber kaum. Konzept gemeinsam mit Timur Manuev und Mohamed Saci Hameurreras im Kurs Customer Experience (Prof. Dr. Marek Opuszko) entwickelt, Analyse anschließend eigenständig umgesetzt."
+    problem: "Ein Lebensmittelhändler mit stagnierendem Wachstum besitzt Transaktions-, Demografie- und Kampagnendaten, nutzt sie aber kaum. Offen war: Wer gibt mehr aus, wer weniger, und bringen die Kampagnen überhaupt Mehrumsatz? Konzept gemeinsam mit Timur Manuev und Mohamed Saci Hameurreras im Kurs Customer Experience (Prof. Dr. Marek Opuszko) entwickelt, Analyse anschließend eigenständig umgesetzt."
+    options: "Für die Kampagnen: 1) Coupon-Einlösequoten auswerten. 2) Umsatz angesprochener Haushalte vor und nach der Kampagne vergleichen. 3) Difference-in-Differences gegen Haushalte, die nicht angesprochen wurden."
+    decision: "Ich habe Difference-in-Differences gewählt. Einlösequoten zeigen nur, dass Coupons genutzt werden – nicht, ob ohne Coupon weniger gekauft worden wäre. Ein reiner Vorher-nachher-Vergleich vermischt die Kampagne mit Saison und allgemeinem Trend; die Kontrollgruppe rechnet beides heraus."
     approach: "Segmentierung der 1.684 dauerhaft aktiven Haushalte nach Ausgabenveränderung 2. vs. 1. Halbjahr (±10 %). Wirkung von 19 Kampagnen (Type A/B/C) per Difference-in-Differences gegen nicht angesprochene Haushalte. Einkommens- und Kindergruppen mit Welch-t-Tests und Warenkorbanteilen verglichen."
     outcome: "Nur 18 % der Haushalte halten ihre Ausgaben stabil; Reduzierer verlieren rund 311 Tsd. $, fast so viel wie Steigerer hinzugewinnen (356 Tsd. $). Keine Kampagnenart zeigt einen messbaren Mehrumsatz gegenüber der Kontrollgruppe – trotz bis zu 15 % Coupon-Einlösung. Haushalte mit > 75K Einkommen geben 44 % mehr aus als < 35K, Haushalte mit Kindern 11 % mehr."
+    differently: "Ich würde die ±10-%-Grenze der Segmentierung variieren und zeigen, wie stabil die Anteile bleiben. Die Grenze habe ich gesetzt, nicht aus den Daten abgeleitet."
     status: "Empfehlung: Rückgewinnung der Reduzierer priorisieren und Kampagnen künftig mit randomisierter Kontrollgruppe messen."
 
 - slug: wm-churn-prediction
@@ -275,10 +299,13 @@
   links:
     - {label: "Code", url: "https://github.com/razanmdr/Data-Analyst/tree/master/WM-Sportartikel-Churn-Prediction"}
   case:
-    context: "Nach einer WM wandern viele Hype-Käufer ab. Der Shop will potenziellen Abwanderern einen 12-€-Rabattcode schicken, aber keine Codes an Kunden verschwenden, die ohnehin kaufen. Synthetischer, reproduzierbarer Datensatz mit 800 Kunden (42 % Churn), bewusst mit Rauschen und fehlenden Werten."
+    problem: "Nach einer WM wandern viele Hype-Käufer ab. Der Shop will potenziellen Abwanderern einen 12-€-Rabattcode schicken, aber keine Codes an Kunden verschwenden, die ohnehin kaufen. Synthetischer, reproduzierbarer Datensatz mit 800 Kunden (42 % Churn), bewusst mit Rauschen und fehlenden Werten."
+    options: "1) Das Modell mit der besten Accuracy nehmen und bei 0,5 entscheiden. 2) Allen Kunden den Rabatt schicken. 3) Modelle über eine Kostenmatrix in Euro bewerten und den Threshold auf den Gewinn optimieren."
+    decision: "Ich habe Option 3 gewählt. Richtige und falsche Vorhersagen bringen je nach Fall unterschiedlich viel Euro (TP 150 €, FN 138 €, FP 0 €, TN 63 €). Accuracy behandelt jeden Fehler gleich, die Kostenmatrix nicht. ‚Rabatt an alle‘ habe ich als Baseline behalten, die jedes Modell schlagen muss."
     approach: "Median-Imputation, Welch-t-Tests und Chi-Quadrat-Tests, danach Logistische Regression, Naive Bayes, Entscheidungsbaum, k-NN, Neuronales Netz und Random Forest mit 10-facher Kreuzvalidierung. Bewertung über eine Kostenmatrix (TP 150 €, FN 138 €, FP 0 €, TN 63 €) und Threshold-Optimierung über die ROC-Kurve."
     outcome: "Wer nur während der WM kauft, wandert zu 52 % ab, Stammkunden nur zu 22 %. Beste Accuracy: Logistische Regression (0,677). Der optimale Threshold 0,87 bringt 85.989 € – 4.812 € mehr als 0,5. Wichtigste Erkenntnis: Mit Standard-Threshold verdient jedes Modell weniger als ‚Rabatt an alle‘ (85.050 €); erst der wirtschaftlich gewählte Threshold schlägt diese Baseline."
-    status: "Benotetes Prüfungsprojekt im M.Sc. E-Commerce. Threshold wurde wie in der Kurslösung auf den Trainingsdaten bestimmt."
+    differently: "Ich würde den Threshold auf einem separaten Validierungsset bestimmen. Wie in der Kurslösung habe ich ihn auf den Trainingsdaten gewählt; die +4.812 € sind deshalb eher optimistisch."
+    status: "Benotetes Prüfungsprojekt im M.Sc. E-Commerce."
 
 - slug: subscriber-churn
   illustration: {cmd: "python kmeans_personas.py", kind: scatter}
@@ -348,9 +375,12 @@
     - {label: "Live-Demo", url: "https://omnilabel.netlify.app/?produkt=protein"}
     - {label: "Code", url: "https://github.com/razanmdr/talking-label"}
   case:
-    context: "Im Smart Store zeigt das elektronische Regaletikett nur Name, Preis und Größe. Allergene, Vegan-/Halal-Status, Nährwerte und Haltbarkeit fehlen – und der QR-Code auf dem Label führt ins Leere."
-    approach: "Design Science Research: Problemanalyse durch Beobachtung, Prototyp als einzelne Webseite mit Web Speech API, zwei Nutzergruppen (Erstkäufer, Stammkunde) und Datenpflege über eine als CSV veröffentlichte Google-Tabelle. Weiterentwicklung: vier Sprachen inkl. Arabisch mit RTL-Layout und Sprachfragen, die eine Netlify Function an Gemini weiterleitet – mit strengem Prompt, der nur die Produktdaten zulässt (wichtig bei Allergenen), API-Key nur serverseitig und automatischem Keyword-Fallback. Ein früheres WebAR-Konzept wurde zugunsten der Einfachheit verworfen."
-    outcome: "Nutzertest der ersten, deutschsprachigen Version mit fünf Studierenden (Skala 1–5): Sprachausgabe 4,8, Verständlichkeit 4,6, Vollständigkeit 4,6, Geschwindigkeit 4,2. Die Sprachfrage-Funktion setzt am schwächsten Punkt, der Geschwindigkeit, an; die mehrsprachige Version ist noch nicht evaluiert."
+    problem: "Im Smart Store zeigt das elektronische Regaletikett nur Name, Preis und Größe. Allergene, Vegan-/Halal-Status, Nährwerte und Haltbarkeit fehlen – und der QR-Code auf dem Label führt ins Leere. Wer kein Deutsch liest oder schlecht sieht, bekommt die Information gar nicht."
+    options: "1) Eine eigene App. 2) Ein WebAR-Konzept, das Infos über das Produkt legt. 3) Eine einfache Webseite hinter dem QR-Code, die vorliest. Für Sprachfragen: freie Antworten eines LLM oder nur Stichwortsuche."
+    decision: "Ich habe die Webseite gewählt und WebAR verworfen: Niemand installiert für ein Etikett eine App, und AR ist für eine Allergen-Frage zu umständlich. Für Sprachfragen nutze ich Gemini, aber mit strengem Prompt, der nur die Produktdaten zulässt, und mit Stichwort-Fallback. Bei Allergenen darf das Modell nichts erfinden."
+    approach: "Design Science Research: Problemanalyse durch Beobachtung, Prototyp mit Web Speech API, zwei Nutzergruppen (Erstkäufer, Stammkunde) und Datenpflege über eine als CSV veröffentlichte Google-Tabelle. Weiterentwicklung: vier Sprachen inkl. Arabisch mit RTL-Layout und Sprachfragen über eine Netlify Function, API-Key nur serverseitig."
+    outcome: "Nutzertest der ersten, deutschsprachigen Version mit 5 Studierenden (Skala 1–5): Sprachausgabe 4,8, Verständlichkeit 4,6, Vollständigkeit 4,6, Geschwindigkeit 4,2. Die Sprachfrage-Funktion setzt am schwächsten Punkt, der Geschwindigkeit, an. 4 Sprachen, 0 App-Installationen nötig."
+    differently: "Ich würde früher mit den eigentlichen Zielgruppen testen – Menschen, die kein Deutsch lesen oder schlecht sehen – statt mit fünf Studierenden. Die mehrsprachige Version ist noch nicht evaluiert."
     status: "Forschungsprojekt im SoSe 2026, betreut von Prof. Dr. Andrej Werner. Nächste Schritte: Anbindung an echte ESL, größerer Usability-Test, KI-basierte Sprachausgabe."
 - slug: ab-testing-cookie-cats
   title: "A/B-Test: Mobile Game Cookie Cats"

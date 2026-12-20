@@ -35,7 +35,7 @@
     <ol class="steps">{% for s in p.flow %}<li>{{ s | replace(" · ", ", ") }}</li>{% endfor %}</ol>
     {% endif %}
 
-    {% set labels = {"context": t.case_context, "question": t.case_question, "approach": t.case_approach, "outcome": t.case_outcome, "status": t.case_status} %}
+    {% set labels = {"problem": t.case_problem, "question": t.case_question, "options": t.case_options, "decision": t.case_decision, "approach": t.case_approach, "outcome": t.case_outcome, "differently": t.case_differently, "status": t.case_status} %}
     {% for key, label in labels.items() if p.case[key] %}
     <h2>{{ label }}</h2>
     <p>{{ p.case[key] | replace(" – ", ", ") }}</p>
