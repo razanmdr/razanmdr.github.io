@@ -84,7 +84,7 @@
     options: "1) Die bestehenden Batch-Reports häufiger laufen lassen. 2) Die Daten in ein separates Data Warehouse replizieren und dort auswerten. 3) ABAP CDS Views direkt auf S/4HANA und eine Live-Verbindung zu SAP Analytics Cloud."
     decision: "Ich habe Option 3 gewählt. Die CDS Views lesen die Daten dort, wo sie entstehen – ohne Kopie, ohne Ladezeitfenster und ohne zweites System, das jemand pflegen muss. Das Risiko war die Last auf dem Produktivsystem; deshalb habe ich Performance- und Lasttests fest eingeplant."
     approach: "Datenmodell mit ABAP CDS Views direkt auf S/4HANA, Live-Dashboards in SAP Analytics Cloud, Performance- und Lasttests, danach Schulung der Anwender."
-    outcome: "Lieferstatus live statt per Batch-Report, umgesetzt in 4 Monaten (06–09.2024) als Bachelorarbeit, inklusive Schulung der Anwender."
+    outcome: "2 Dashboard-Typen in SAP Analytics Cloud; die Daten kommen bei jedem Neuladen aktuell aus S/4HANA statt aus dem letzten Batch-Report. Rund 5 Anwender geschult. Umgesetzt in 4 Monaten (06–09.2024) als Bachelorarbeit."
     status: "Internes Projekt, Code und Daten nicht öffentlich."
 
 - slug: fraud-detection-monitor

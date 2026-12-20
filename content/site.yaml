@@ -55,16 +55,18 @@ experience:
     bullets:
       - "Automatisierte E2E-Tests mit Playwright und TypeScript für Banking-Anwendungen aufgebaut"
       - "Testszenarien für über 50 Customer Journeys entworfen und automatisiert"
-      - "Tests in CI/CD-Pipelines integriert"
+      - "Tests in CI/CD-Pipelines integriert, vom Frontend über Backend bis API"
+      - "Validierungs-Logging für Dateneingaben in interne Website und ERP mit automatischem Report"
       - "Ergänzende manuelle Fachtests und Qualitätsreporting"
     story: >-
-      Ziel war, die Regressionstests für Banking-Anwendungen unabhängig von
-      manuellen Durchläufen zu machen. In 12 Monaten (01–12.2025) habe ich für über
-      50 Customer Journeys Testszenarien entworfen und als End-to-End-Tests mit
-      Playwright und TypeScript automatisiert. Die Tests laufen in den
-      CI/CD-Pipelines, damit Fehler vor dem Release auffallen. Wo Automatisierung
-      nicht sinnvoll war, habe ich manuell fachlich getestet und die Ergebnisse im
-      Qualitätsreporting aufbereitet.
+      Ziel war, die Tests für Banking- sowie interne Web- und ERP-Anwendungen
+      unabhängig von manuellen Durchläufen zu machen. In 12 Monaten (01–12.2025) habe
+      ich Testszenarien für über 50 Customer Journeys mit Playwright und TypeScript
+      automatisiert, vom Frontend über das Backend bis zu den APIs. Außerdem habe ich
+      ein Validierungs-Logging gebaut: Es prüft jeden Datensatz, der in die interne
+      Website und das ERP eingegeben wird, protokolliert das Ergebnis und erstellt
+      daraus einen Report. Alles läuft in den CI/CD-Pipelines. Zahlreiche Fehler habe
+      ich dokumentiert und gemeldet, bevor sie ins Release kamen.
   - period: "06.2024 – 09.2024"
     role: "Werkstudent Data Science (Bachelorarbeit)"
     company: "JENOPTIK"
@@ -78,9 +80,10 @@ experience:
     story: >-
       Ziel war, dass das Team SCM Logistics & Processes den Lieferstatus live sieht
       statt erst im nächsten Batch-Report. In 4 Monaten (06–09.2024) habe ich dafür
-      als Bachelorarbeit ABAP CDS Views direkt auf SAP S/4HANA modelliert und
-      Live-Dashboards in SAP Analytics Cloud gebaut. Abschließend habe ich
-      Performance- und Lasttests durchgeführt und die Anwender geschult.
+      als Bachelorarbeit ABAP CDS Views direkt auf SAP S/4HANA modelliert und 2
+      Typen von Live-Dashboards in SAP Analytics Cloud gebaut, die bei jedem
+      Neuladen aktuelle Daten zeigen. Abschließend habe ich Performance- und
+      Lasttests durchgeführt und rund 5 Anwender geschult.
   - period: "10.2023 – 05.2024"
     role: "Werkstudent Software- & Anwendungstest"
     company: "JENOPTIK"
@@ -107,14 +110,16 @@ experience:
     bullets:
       - "Funktionale und nicht-funktionale Tests"
       - "Testautomatisierung mit Selenium"
-      - ".NET-Anwendung zur Automatisierung von Test- und Supportprozessen"
+      - "CRUD-Anwendung für die Wochenplanung anstehender Wartungen"
+      - "Test einer neuen Anwendung eines externen Dienstleisters"
     story: >-
-      Ziel war, dass die Produktions- und Wartungsanwendungen der Instandhaltung auf
-      Laptops und iPads zuverlässig laufen, mit weniger manuellem Testaufwand. In 15
-      Monaten (07.2022–09.2023) habe ich sie funktional und nicht-funktional
-      getestet. Wiederkehrende Testfälle habe ich mit Selenium automatisiert, und ich
-      habe eine .NET-Anwendung entwickelt, die wiederkehrende Test- und
-      Supportabläufe automatisch ausführt.
+      Ziel war, dass die Instandhaltung auf einen Blick sieht, was in der Woche
+      gewartet wird, und dass ihre Anwendungen auf Laptops und iPads zuverlässig
+      laufen. In 15 Monaten (07.2022–09.2023) habe ich eine CRUD-Anwendung gebaut, die
+      zeigt, welche Wartungen in der laufenden Woche anstehen. Produktions- und
+      Wartungsanwendungen habe ich funktional und nicht-funktional getestet, darunter
+      eine neue Anwendung, die ein externer Dienstleister für Siemens Energy
+      entwickelt hat. Wiederkehrende Testfälle habe ich mit Selenium automatisiert.
   - period: "04.2021 – 10.2021"
     role: "Softwareentwickler (Praktikum)"
     company: "PT. Halotec Indonesia"

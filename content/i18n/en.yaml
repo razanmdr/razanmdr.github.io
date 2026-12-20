@@ -40,19 +40,21 @@ site:
         digitalization, data and the use of AI.
     - role: "Working student, software testing (focus on test automation)"
       story: >-
-        My goal was to make regression testing of banking applications independent of
-        manual test runs. In 12 months (01–12/2025) I designed test scenarios for more
-        than 50 customer journeys and automated them as end-to-end tests with
-        Playwright and TypeScript. The tests run in the CI/CD pipelines so that defects
-        show up before a release. Where automation made no sense, I ran manual
-        functional tests and summarized the results in quality reports.
+        My goal was to make testing of banking and internal web and ERP applications
+        independent of manual test runs. In 12 months (01–12/2025) I automated test
+        scenarios for more than 50 customer journeys with Playwright and TypeScript,
+        from the frontend through the backend to the APIs. I also built a validation
+        logging system: it checks every record entered into the internal website and
+        the ERP, logs the result and creates a report from it. Everything runs in the
+        CI/CD pipelines. I documented and reported many defects before they reached a
+        release.
     - role: "Working student, data science (bachelor's thesis)"
       story: >-
         My goal was to let the SCM Logistics & Processes team see the delivery status
         live instead of in the next batch report. In 4 months (06–09/2024), for my
-        bachelor's thesis, I modeled ABAP CDS views directly on SAP S/4HANA and built
-        live dashboards in SAP Analytics Cloud. Finally, I ran performance and load
-        tests and trained the users.
+        bachelor's thesis, I modeled ABAP CDS views directly on SAP S/4HANA and built 2
+        types of live dashboards in SAP Analytics Cloud that show current data on every
+        reload. Finally, I ran performance and load tests and trained about 5 users.
     - role: "Working student, software & application testing"
       story: >-
         My goal was to make sure that applications and the RFID card login work
@@ -64,11 +66,13 @@ site:
     - role: "Working student, software development & quality assurance"
       area: "Maintenance, production and maintenance applications"
       story: >-
-        My goal was to make the production and maintenance applications run reliably on
-        laptops and iPads, with less manual test effort. In 15 months (07/2022–09/2023)
-        I tested them functionally and non-functionally. I automated recurring test
-        cases with Selenium and built a .NET application that runs recurring test and
-        support tasks automatically.
+        My goal was to give the maintenance team a clear view of the service work due
+        each week and to make sure its applications run reliably on laptops and iPads.
+        In 15 months (07/2022–09/2023) I built a CRUD application that shows which items
+        are due for service in the current week. I tested production and maintenance
+        applications functionally and non-functionally, including a new application
+        that a third-party vendor developed for Siemens Energy, and automated recurring
+        test cases with Selenium.
     - role: "Software developer (internship)"
       area: "Research and development"
       story: >-
@@ -161,7 +165,7 @@ projects:
       options: "1) Run the existing batch reports more often. 2) Replicate the data into a separate data warehouse and analyze it there. 3) ABAP CDS views directly on S/4HANA with a live connection to SAP Analytics Cloud."
       decision: "I chose option 3. The CDS views read the data where it is created – no copy, no load window and no second system to maintain. The risk was the load on the production system, so I planned performance and load tests from the start."
       approach: "Data model with ABAP CDS views directly on S/4HANA, live dashboards in SAP Analytics Cloud, performance and load tests, then user training."
-      outcome: "Delivery status live instead of in batch reports, delivered in 4 months (06–09/2024) as my bachelor's thesis, including user training."
+      outcome: "2 types of dashboards in SAP Analytics Cloud; every reload pulls current data from S/4HANA instead of showing the last batch report. About 5 users trained. Delivered in 4 months (06–09/2024) as my bachelor's thesis."
       status: "Internal project; code and data are not public."
 
   fraud-detection-monitor:
