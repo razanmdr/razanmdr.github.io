@@ -36,6 +36,7 @@ experience:
     role: "Softwareentwickler (freiberuflich)"
     company: "Selbstständig"
     short: "Selbstständig"
+    roles: [data, ai]
     place: "Jena"
     bullets:
       - "Entwicklung von SaaS-Lösungen für kleine und mittlere Unternehmen (KMU)"
@@ -50,6 +51,7 @@ experience:
     role: "Werkstudent Softwaretesting (Schwerpunkt Testautomatisierung)"
     company: "NT Neue Technologie AG"
     short: "NT AG"
+    roles: [qa]
     place: "Erfurt"
     area: "Banking & Finance"
     bullets:
@@ -71,6 +73,7 @@ experience:
     role: "Werkstudent Data Science (Bachelorarbeit)"
     company: "JENOPTIK"
     short: "JENOPTIK"
+    roles: [data]
     place: "Jena"
     area: "SCM Logistics & Processes"
     bullets:
@@ -88,6 +91,7 @@ experience:
     role: "Werkstudent Software- & Anwendungstest"
     company: "JENOPTIK"
     short: "JENOPTIK"
+    roles: [qa]
     place: "Jena"
     area: "SCM Logistics & Processes"
     bullets:
@@ -105,6 +109,7 @@ experience:
     role: "Werkstudent Softwareentwicklung & Quality Assurance"
     company: "Siemens Energy"
     short: "Siemens Energy"
+    roles: [qa]
     place: "Erfurt"
     area: "Instandhaltung, Produktions- und Wartungsanwendungen"
     bullets:
@@ -124,6 +129,7 @@ experience:
     role: "Softwareentwickler (Praktikum)"
     company: "PT. Halotec Indonesia"
     short: "Halotec"
+    roles: [ai, qa]
     place: "Jakarta"
     area: "Forschung und Entwicklung"
     bullets:
@@ -137,6 +143,7 @@ experience:
     role: "Data Validation (freiberuflich)"
     company: "TELUS International AI Data Solutions"
     short: "TELUS"
+    roles: [ai]
     place: "remote"
     summary: "Daten für KI-Training erhoben und geprüft, ob Bilder im System zu ihren englischen und deutschen Beschreibungen passen."
     bullets:
@@ -146,6 +153,7 @@ experience:
     role: "Software-Qualitätssicherung (freiberuflich)"
     company: "Voi Technology"
     short: "Voi"
+    roles: [qa]
     place: "Erfurt"
     summary: "Ferienjob: E-Scooter im Feldtest geprüft, mit End-to-End-Tests der App vom QR-Scan über die Bezahlung bis zum Fahrtende, auf einer großen Zahl von Scootern."
     bullets:

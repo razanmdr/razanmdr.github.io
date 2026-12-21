@@ -5,7 +5,7 @@
 
 :root {
   --paper: #ffffff; --ink: #222222; --head: #000000; --muted: #5e5e5e;
-  --rule: #d4d4d4; --link: #1d4f91; --mark: #b3261e; --tint: #f6f6f4;
+  --rule: #d4d4d4; --link: #1d4f91; --accent: #1d4f91; --accent-tint: #e9eff7; --mark: #b3261e; --tint: #f6f6f4;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --label: 10.5rem;
@@ -23,6 +23,8 @@ p { margin-bottom: .9em; }
 strong, b { font-weight: 650; }
 .container, .wrap { width: min(1040px, calc(100% - 48px)); margin-inline: auto; }
 .muted { color: var(--muted); }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip-link { position: absolute; left: 12px; top: -80px; background: #fff; padding: 12px; z-index: 10; }
 .skip-link:focus { top: 12px; }
 
@@ -39,7 +41,7 @@ strong, b { font-weight: 650; }
 .menu-button { display: none; border: 0; background: none; padding: 6px 0; font: inherit; color: var(--head); text-decoration: underline; cursor: pointer; }
 
 /* Masthead */
-.masthead { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: end; padding: 72px 0 40px; }
+.masthead { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: end; padding: 64px 0 34px; }
 .masthead h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 500; letter-spacing: -.015em; line-height: 1.02; margin-bottom: 14px; }
 .role { font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-style: italic; color: var(--head); margin-bottom: 22px; }
 .intro { max-width: 40em; font-size: 1.12rem; }
@@ -48,7 +50,28 @@ strong, b { font-weight: 650; }
 .portrait { width: 160px; height: 200px; object-fit: cover; object-position: 50% 22%; }
 
 /* Ruled rows: label column left, content right */
-.row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); gap: 40px; border-top: 1px solid var(--ink); padding: 34px 0 44px; }
+.row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); gap: 40px; border-top: 2px solid var(--accent); padding: 34px 0 44px; }
+.row-head { padding-bottom: 6px; }
+.entry-row { border-top: 1px solid var(--rule); padding: 26px 0 22px; }
+.side { margin: 2px 0 0; font-size: .92rem; line-height: 1.4; color: var(--muted); }
+.side strong { display: block; font-size: 2.1rem; line-height: 1.05; font-weight: 600; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.01em; margin-bottom: 4px; }
+.side-h { font-size: 1.05rem; margin: 0; }
+.has-figure { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 28px; align-items: start; max-width: none; }
+.thumb { display: block; border: 1px solid var(--rule); background: #fff; aspect-ratio: 4 / 3; overflow: hidden; margin-top: 26px; }
+.thumb img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+.thumb.photo img { object-fit: cover; padding: 0; }
+
+/* At a glance + focus by role */
+.glance { border-top: 2px solid var(--accent); padding: 18px 0 30px; }
+.glance dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0 0 22px; }
+.glance dt { font-size: .88rem; font-style: italic; color: var(--muted); }
+.glance dd { margin: 2px 0 0; font-weight: 600; color: var(--head); line-height: 1.35; }
+.glance dd span { display: block; font-weight: 400; color: var(--muted); font-size: .92rem; margin-top: 3px; }
+.focus { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--accent-tint); padding: 12px 14px; }
+.focus span { margin-right: 6px; color: var(--head); }
+.focus button { font: inherit; font-size: .95rem; background: #fff; color: var(--accent); border: 1px solid var(--accent); padding: 5px 12px; cursor: pointer; }
+.focus button:hover { background: #f4f7fb; }
+.focus button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 .row > h2 { font-size: 1.05rem; margin: 0; padding-top: 3px; }
 .body { max-width: 44rem; }
 .tagline { font-size: 1.35rem; line-height: 1.35; color: var(--head); }
@@ -108,7 +131,7 @@ strong, b { font-weight: 650; }
 .lane { position: relative; height: 22px; }
 .lane .bar { position: absolute; top: 0; bottom: 0; left: calc(var(--s) / var(--t) * 100%); width: calc(var(--d) / var(--t) * 100%); background: var(--ink); border-right: 2px solid var(--paper); }
 .lane .bar.qa { background: repeating-linear-gradient(-45deg, var(--ink) 0 1.5px, var(--paper) 1.5px 5px); box-shadow: inset 0 0 0 1px var(--ink); }
-.lane .bar.current { background: var(--link); }
+.lane .bar.current { background: var(--accent); }
 .lane .bar span { position: absolute; bottom: calc(100% + 5px); left: 0; white-space: nowrap; font-size: .82rem; color: var(--head); }
 .lane .bar.current span { left: auto; right: 0; }
 .now { position: absolute; top: -28px; bottom: -34px; left: calc(var(--now) / var(--t) * 100%); width: 1.5px; background: var(--mark); }
@@ -171,6 +194,9 @@ footer { border-top: 1px solid var(--ink); padding: 18px 0 28px; color: var(--mu
 @media (max-width: 860px) {
   .row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .skills div { grid-template-columns: 1fr; gap: 0; }
+  .entry-row { gap: 6px; }
+  .side strong { display: inline; font-size: 1.5rem; margin-right: 6px; }
+  .glance dl { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {
   .container, .wrap { width: calc(100% - 36px); }
@@ -183,9 +209,13 @@ footer { border-top: 1px solid var(--ink); padding: 18px 0 28px; color: var(--mu
   .masthead { grid-template-columns: 1fr; gap: 24px; padding: 40px 0 28px; }
   .portrait { order: -1; width: 108px; height: 135px; }
   .cv > li { grid-template-columns: 1fr; gap: 2px; }
+  .has-figure { grid-template-columns: 1fr; }
+  .thumb { margin-top: 0; max-width: 320px; }
+  .glance dl { grid-template-columns: 1fr; gap: 12px; }
   .case-meta { grid-template-columns: 1fr; gap: 10px; }
   .models li { grid-template-columns: 100px 1fr 46px; }
 }
 @media (max-width: 420px) { .brand-first { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .site-header, .filters, .toggle, #show-all { display: none; } .row { break-inside: avoid; } a { color: inherit; } }
+.entry-row .entry { border-top: 0; padding: 0; }

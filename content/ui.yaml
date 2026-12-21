@@ -103,3 +103,22 @@ ask_project: {de: "Fragen zum Projekt", en: "Questions about the project"}
 real_output: {de: "Echter Analyse-Output", en: "Actual analysis output"}
 more_read: {de: "Mehr lesen", en: "Read more"}
 less: {de: "Weniger", en: "Less"}
+glance_h: {de: "Auf einen Blick", en: "At a glance"}
+glance_avail: {de: "Verfügbar", en: "Available"}
+glance_avail_v: {de: "Ab sofort, Vollzeit", en: "Now, full-time"}
+glance_avail_s: {de: "Jena, offen für Deutschland und Österreich", en: "Jena, open to Germany and Austria"}
+glance_exp: {de: "Erfahrung", en: "Experience"}
+glance_exp_v: {de: "3 Werkstudentenstellen, 2022–2025", en: "3 working-student roles, 2022–2025"}
+glance_exp_s: {de: "Siemens Energy, JENOPTIK, NT AG", en: "Siemens Energy, JENOPTIK, NT AG"}
+glance_deg: {de: "Abschluss", en: "Degree"}
+glance_deg_v: {de: "M.Sc. E-Commerce, Data/AI", en: "M.Sc. E-Commerce, Data/AI"}
+glance_deg_s: {de: "EAH Jena, 03/2027, nur noch Masterarbeit", en: "EAH Jena, 03/2027, only the thesis left"}
+glance_lang: {de: "Sprachen", en: "Languages"}
+glance_lang_v: {de: "Deutsch C1, Englisch C1", en: "German C1, English C1"}
+glance_lang_s: {de: "ISTQB Certified Tester", en: "ISTQB Certified Tester"}
+focus_label: {de: "Ansicht für Ihre Stelle:", en: "View for your role:"}
+focus_all: {de: "Alles", en: "Everything"}
+focus_data: {de: "Data Engineering & BI", en: "Data engineering & BI"}
+focus_ai: {de: "KI & Data Science", en: "AI & data science"}
+focus_qa: {de: "Qualität & Test", en: "Quality & testing"}
+focus_note: {de: "Die Auswahl filtert Projekte und Werdegang. Direktlink:", en: "The choice filters projects and career. Direct link:"}

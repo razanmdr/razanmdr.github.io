@@ -4,6 +4,7 @@
 # Alle Projekte mit "case" bekommen eine eigene Seite unter /projects/<slug>/
 
 - slug: masterarbeit-function-calling
+  roles: [ai, qa]
   visual: thesis
   title: "Function Calling bei LLM-Agents im E-Commerce"
   category: ai
@@ -41,6 +42,7 @@
     status: "Laufende Masterarbeit an der EAH Jena, betreut von Prof. Dr. Marek Opuszko; Abschluss voraussichtlich 03/2027."
 
 - slug: knowledge-assistant
+  roles: [ai, qa]
   visual: image
   visual_image: {photo: true, note: "Screenshot der laufenden App · Antwort eines lokalen Modells", src: "static/img/knowledge-assistant.webp", alt: "Knowledge Assistant beantwortet eine Frage zur Wareneingangsprüfung mit nummerierten Quellen"}
   title: "Knowledge Assistant – interner RAG-Chatbot und Berichtsgenerator, komplett lokal"
@@ -66,6 +68,7 @@
     status: "Demo-Projekt mit Beispieldaten eines fiktiven Unternehmens; die Benutzerauswahl steht stellvertretend für SSO. Nächste Schritte: Streaming-Antworten, hybride Suche (BM25 + Vektoren) und das Evaluationsset."
 
 - slug: jenoptik-liefermonitor
+  roles: [data, qa]
   visual: dashboard
   title: "Echtzeit-Liefermonitor bei JENOPTIK"
   category: de
@@ -88,6 +91,7 @@
     status: "Internes Projekt, Code und Daten nicht öffentlich."
 
 - slug: fraud-detection-monitor
+  roles: [ai, data]
   visual: monitoring
   title: "Financial Fraud Detection Monitor"
   category: ml

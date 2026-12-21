@@ -17,31 +17,38 @@ const L = Object.assign({ menu: "Menü", close: "Schließen", more: "Mehr lesen"
   );
 })();
 
-// Project list: show the first rows, filter by area, reveal all on request
+// Focus by role (data / ai / qa): filters projects and career; ?fokus=data|ki|qa makes a direct link
 (() => {
-  const buttons = document.querySelectorAll(".filter");
-  const rows = [...document.querySelectorAll("#project-list > li")];
+  const buttons = [...document.querySelectorAll(".focus button")];
+  const items = [...document.querySelectorAll("[data-roles]")];
+  const list = [...document.querySelectorAll("#project-list > li")];
   const more = document.getElementById("show-all");
   const LIMIT = window.matchMedia("(max-width: 640px)").matches ? 4 : 8;
-  let expanded = false, filter = "all";
+  const toKey = { data: "data", ki: "ai", ai: "ai", qa: "qa" };
+  const toParam = { data: "data", ai: "ki", qa: "qa" };
+  let focus = toKey[new URLSearchParams(location.search).get("fokus")] || "all";
+  let expanded = false;
   const render = () => {
-    let shown = 0;
-    rows.forEach((r) => {
-      const match = filter === "all" || r.dataset.cat === filter;
-      const visible = match && (expanded || filter !== "all" || shown < LIMIT);
-      r.hidden = !visible;
-      if (visible) shown++;
-    });
-    if (more) more.hidden = expanded || filter !== "all" || rows.length <= LIMIT;
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.focus === focus)));
+    items.forEach((el) => { el.hidden = focus !== "all" && !el.dataset.roles.split(" ").includes(focus); });
+    if (focus === "all") {
+      let shown = 0;
+      list.forEach((li) => { li.hidden = !expanded && shown++ >= LIMIT; });
+    }
+    if (more) more.hidden = expanded || focus !== "all" || list.length <= LIMIT;
+    const wrap = document.getElementById("weitere");
+    if (wrap) wrap.hidden = list.length > 0 && list.every((li) => li.hidden);
   };
   buttons.forEach((b) =>
     b.addEventListener("click", () => {
-      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      filter = b.dataset.filter;
+      focus = b.dataset.focus;
+      const url = new URL(location.href);
+      if (focus === "all") url.searchParams.delete("fokus"); else url.searchParams.set("fokus", toParam[focus]);
+      history.replaceState(null, "", url);
       render();
     })
   );
-  if (more) more.addEventListener("click", () => { expanded = true; render(); rows[LIMIT] && rows[LIMIT].querySelector("a, h4").focus?.(); });
+  if (more) more.addEventListener("click", () => { expanded = true; render(); list[LIMIT] && list[LIMIT].querySelector("a")?.focus(); });
   render();
 })();
 

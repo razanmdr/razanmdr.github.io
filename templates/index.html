@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% macro roles(p) %}{{ (p.roles or {"de": ["data"], "da": ["data"], "ai": ["ai"], "ml": ["ai"], "ecom": ["data", "ai"]}[p.category]) | join(" ") }}{% endmacro %}
 {% block main %}
 {% set thesis = featured[0] %}
 {% set rest = projects | rejectattr("featured") | list %}
@@ -8,7 +9,6 @@
     <h1>{{ person.name }}</h1>
     <p class="role">{{ t.hero_h1 }} {{ t.hero_h1_em }}</p>
     <p class="intro">{{ person.intro }}</p>
-    <p class="status">{{ t.hero_status | replace(" · ", ". ") }}.</p>
     <p class="contact-line">
       <a href="mailto:{{ person.email }}">{{ person.email }}</a>
       <a href="{{ person.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
@@ -17,6 +17,23 @@
   </div>
   <img class="portrait" src="{{ root }}{{ person.photo }}" alt="{{ t.photo_alt }} {{ person.name }}" width="160" height="200">
 </header>
+
+<section class="container glance" aria-labelledby="glance-h">
+  <h2 id="glance-h" class="visually-hidden">{{ t.glance_h }}</h2>
+  <dl>
+    <div><dt>{{ t.glance_avail }}</dt><dd>{{ t.glance_avail_v }}<span>{{ t.glance_avail_s }}</span></dd></div>
+    <div><dt>{{ t.glance_exp }}</dt><dd>{{ t.glance_exp_v }}<span>{{ t.glance_exp_s }}</span></dd></div>
+    <div><dt>{{ t.glance_deg }}</dt><dd>{{ t.glance_deg_v }}<span>{{ t.glance_deg_s }}</span></dd></div>
+    <div><dt>{{ t.glance_lang }}</dt><dd>{{ t.glance_lang_v }}<span>{{ t.glance_lang_s }}</span></dd></div>
+  </dl>
+  <div class="focus" role="group" aria-label="{{ t.focus_label }}">
+    <span>{{ t.focus_label }}</span>
+    <button type="button" data-focus="all" aria-pressed="true">{{ t.focus_all }}</button>
+    <button type="button" data-focus="data" aria-pressed="false">{{ t.focus_data }}</button>
+    <button type="button" data-focus="ai" aria-pressed="false">{{ t.focus_ai }}</button>
+    <button type="button" data-focus="qa" aria-pressed="false">{{ t.focus_qa }}</button>
+  </div>
+</section>
 
 <section class="row container" id="ueber-mich">
   <h2>{{ t.nav_about }}</h2>
@@ -38,16 +55,19 @@
   </dl>
 </section>
 
-<section class="row container" id="projekte">
-  <h2>{{ t.nav_projects }}</h2>
-  <div class="body">
-    <p class="section-lead">{{ t.projects_lead }}</p>
+<section class="container projects" id="projekte">
+  <div class="row row-head">
+    <h2>{{ t.nav_projects }}</h2>
+    <div class="body"><p class="section-lead">{{ t.projects_lead }}</p></div>
+  </div>
 
-    <article class="thesis" id="masterarbeit">
+  <article class="row entry-row" id="masterarbeit" data-roles="{{ roles(thesis) }}">
+    <p class="side"><strong>{{ thesis.metric.value }}</strong> {{ t.fact_cases }}</p>
+    <div class="body thesis">
       <p class="meta">{{ t.thesis_meta | replace(" · ", ", ") }}</p>
       <h3><a href="projects/{{ thesis.slug }}/">{{ thesis.title }}</a></h3>
       <p>{{ thesis.summary }}</p>
-      <p class="facts">{{ t.fact_cases }}: {{ thesis.metric.value }}. {{ t.fact_measured }}: {{ t.fact_measured_val }}. {{ t.fact_supervision }}: Prof. Dr. Marek Opuszko.</p>
+      <p class="facts">{{ t.fact_measured }}: {{ t.fact_measured_val }}. {{ t.fact_supervision }}: Prof. Dr. Marek Opuszko.</p>
       <figure class="specimen" aria-labelledby="testcase-head">
         <div class="specimen-head">
           <h4 id="testcase-head">{{ t.testcase_h }}</h4>
@@ -68,48 +88,47 @@
         <figcaption>{{ t.testcase_foot }}</figcaption>
       </figure>
       <p><a href="projects/{{ thesis.slug }}/">{{ t.thesis_link | replace(" →", "") }}</a></p>
-    </article>
+    </div>
+  </article>
 
-    <ol class="entries">
-      {% for p in featured[1:] %}
-      <li class="entry">
+  {% for p in featured[1:] %}{% set im = p.visual_image or p.image %}
+  <article class="row entry-row" data-roles="{{ roles(p) }}">
+    <p class="side">{% if p.metric %}<strong>{{ p.metric.value }}</strong> {{ p.metric.label }}{% endif %}</p>
+    <div class="body entry{% if im %} has-figure{% endif %}">
+      <div>
         <p class="meta">{{ p.category_label }}{% if p.badge %}, {{ p.badge | replace(" · ", ", ") }}{% endif %}</p>
         <h3><a href="projects/{{ p.slug }}/">{{ p.title }}</a></h3>
         <p>{{ p.summary }}</p>
-        {% if p.metric %}<p class="metric"><strong>{{ p.metric.value }}</strong> {{ p.metric.label }}</p>{% endif %}
         <p class="links">
           <a href="projects/{{ p.slug }}/">{{ t.case_study }}</a>
           {% for l in p.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
           {% if p.internal %}<span>{{ t.internal }}</span>{% endif %}
         </p>
-      </li>
-      {% endfor %}
-    </ol>
-
-    <div class="more" id="weitere">
-      <div class="more-head">
-        <h3>{{ t.more_projects | replace("{n}", rest | length) }}</h3>
-        <div class="filters" role="group" aria-label="{{ t.filter_label }}">
-          <button type="button" class="filter" data-filter="all" aria-pressed="true">{{ t.filter_all }}</button>
-          {% for key, label in categories.items() %}{% set n = rest | selectattr("category", "equalto", key) | list | length %}{% if n %}
-          <button type="button" class="filter" data-filter="{{ key }}" aria-pressed="false">{{ label }} ({{ n }})</button>
-          {% endif %}{% endfor %}
-        </div>
       </div>
+      {% if im %}<a class="thumb{% if im.photo %} photo{% endif %}" href="projects/{{ p.slug }}/" tabindex="-1" aria-hidden="true"><img src="{{ root }}{{ im.src }}" alt="" loading="lazy" decoding="async"></a>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+
+  <div class="row entry-row" id="weitere">
+    <h3 class="side side-h">{{ t.more_projects | replace("{n}", rest | length) }}</h3>
+    <div class="body">
       <ul class="compact" id="project-list">
         {% for p in rest %}
-        <li data-cat="{{ p.category }}">
+        <li data-roles="{{ roles(p) }}">
           <h4>{% if p.links %}<a href="{{ p.links[0].url }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h4>
           <p>{{ p.summary }}{% if p.metric %} <strong>{{ p.metric.value }}</strong> {{ p.metric.label }}.{% endif %}</p>
-          <p class="stack">{{ p.tags | join(", ") }}{% if not p.links %}. {{ p.note or t.uni_project }}{% endif %}</p>
+          <p class="stack">{{ p.category_label }}: {{ p.tags | join(", ") }}{% if not p.links %}. {{ p.note or t.uni_project }}{% endif %}</p>
         </li>
         {% endfor %}
       </ul>
       <button type="button" class="textbutton" id="show-all" hidden>{{ t.show_all | replace("{n}", rest | length) }}</button>
     </div>
+  </div>
 
-    <div class="lab" id="playground">
-      <h3>{{ t.lab_h }}</h3>
+  <div class="row entry-row" id="playground">
+    <h3 class="side side-h">{{ t.lab_h }}</h3>
+    <div class="body">
       <ul class="compact">
         {% for l in site.lab %}
         <li><h4><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.title | replace(" – ", ": ") }}</a></h4><p>{{ l.desc | replace("1–2", t.one_or_two) }}{% if l.lang %}{{ t.ui_english }}{% endif %}</p><p class="stack">{{ l.tags | join(", ") }}</p></li>
@@ -140,7 +159,7 @@
 
     <ol class="cv">
       {% for e in site.experience if e.story %}
-      <li>
+      <li data-roles="{{ e.roles | join(" ") }}">
         <p class="when">{{ e.period | replace(" – ", t.until) }}<br>{{ e.place }}</p>
         <div>
           <h3>{{ e.role }}</h3>
@@ -153,7 +172,7 @@
     <h3 class="earlier-head">{{ t.earlier }}</h3>
     <ol class="cv cv-short">
       {% for e in site.experience if not e.story %}
-      <li><p class="when">{{ e.period | replace(" – ", t.until) }}</p><p><b>{{ e.role }}</b>, {{ e.company }}, {{ e.place }}{% if e.summary %}. <span class="muted">{{ e.summary }}</span>{% endif %}</p></li>
+      <li data-roles="{{ e.roles | join(" ") }}"><p class="when">{{ e.period | replace(" – ", t.until) }}</p><p><b>{{ e.role }}</b>, {{ e.company }}, {{ e.place }}{% if e.summary %}. <span class="muted">{{ e.summary }}</span>{% endif %}</p></li>
       {% endfor %}
     </ol>
     <p class="note">{{ site.study_note }}</p>
