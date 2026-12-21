@@ -1,172 +1,128 @@
 {% extends "base.html" %}
-{% macro banner(p) %}
-  {% if p.visual_image or p.image %}{% set im = p.visual_image or p.image %}
-  <div class="project-visual{% if not im.photo %} plot{% endif %}"><img src="{{ root }}{{ im.src }}" alt="{{ im.alt }}" loading="lazy" decoding="async"></div>
-  {% else %}
-  <div class="project-visual flow-visual cat-{{ p.category }}" aria-hidden="true">
-    <ol>{% for s in (p.flow or p.tags)[:3] %}<li>{{ s | replace(" · ", ", ") }}</li>{% endfor %}</ol>
-  </div>
-  {% endif %}
-{% endmacro %}
 {% block main %}
 {% set thesis = featured[0] %}
 {% set rest = projects | rejectattr("featured") | list %}
 
-<section class="hero" id="top">
-  <div class="container hero-grid">
-    <div>
-      <p class="eyebrow"><span class="status-dot"></span>{{ t.hero_status }}</p>
-      <h1>{{ t.hero_h1 }} <span>{{ t.hero_h1_em }}</span></h1>
-      <p class="hero-lead">{{ person.intro }}</p>
-      <div class="tags hero-tags">{% for f in person.focus %}<span>{{ f }}</span>{% endfor %}</div>
-      <div class="actions">
-        <a class="button primary" href="#projekte">{{ t.btn_projects }}</a>
-        <a class="button secondary" href="mailto:{{ person.email }}">{{ t.btn_email }}</a>
-      </div>
-      <p class="social-links">
-        <a href="{{ person.github }}" target="_blank" rel="noopener">GitHub</a>
-        <a href="{{ person.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:{{ person.email }}">{{ person.email }}</a>
-      </p>
-    </div>
-    <aside class="profile-card" aria-label="{{ t.profile }}">
-      <div class="profile-intro">
-        <img class="profile-photo" src="{{ root }}{{ person.photo }}" alt="{{ t.photo_alt }} {{ person.name }}" width="136" height="136">
-        <div class="profile-heading"><p class="kicker">{{ t.profile }}</p><h2>{{ person.name }}</h2></div>
-      </div>
-      <div class="profile-stats">
-        <div><strong>{{ t.stat_jobs }}</strong><span>JENOPTIK, Siemens Energy, NT AG</span></div>
-        <div><strong>M.Sc. E-Commerce, Data/AI</strong><span>{{ t.stat_degree_sub }}</span></div>
-        <div><strong>{{ t.stat_projects | replace("{n}", projects | length) }}</strong><span>{{ t.stat_projects_sub | replace("{n}", featured | length - 1) }}</span></div>
-      </div>
-      <div class="availability"><strong>{{ t.avail }}</strong><span>{{ t.avail_sub }}</span></div>
-    </aside>
+<header class="masthead container" id="top">
+  <div class="masthead-text">
+    <h1>{{ person.name }}</h1>
+    <p class="role">{{ t.hero_h1 }} {{ t.hero_h1_em }}</p>
+    <p class="intro">{{ person.intro }}</p>
+    <p class="status">{{ t.hero_status | replace(" · ", ". ") }}.</p>
+    <p class="contact-line">
+      <a href="mailto:{{ person.email }}">{{ person.email }}</a>
+      <a href="{{ person.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="{{ person.github }}" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </div>
+  <img class="portrait" src="{{ root }}{{ person.photo }}" alt="{{ t.photo_alt }} {{ person.name }}" width="160" height="200">
+</header>
+
+<section class="row container" id="ueber-mich">
+  <h2>{{ t.nav_about }}</h2>
+  <div class="body prose">
+    <p class="tagline">{{ person.tagline }}</p>
+    <p>{{ t.about_p1 }}</p>
+    <p>{{ t.about_p2 }}</p>
+    <p>{{ t.interests }}: {{ site.interests | join(", ") }}.</p>
   </div>
 </section>
 
-<section class="section soft" id="ueber-mich">
-  <div class="container split">
-    <div><p class="kicker">{{ t.nav_about }}</p><h2>{{ person.tagline }}</h2></div>
-    <div class="prose">
-      <p>{{ t.about_p1 }}</p>
-      <p>{{ t.about_p2 }}</p>
-      <p>{{ t.interests }}: {{ site.interests | join(", ") }}.</p>
-    </div>
-  </div>
+<section class="row container" id="kenntnisse">
+  <h2>{{ t.nav_skills }}</h2>
+  <dl class="body skills">
+    {% for g in site.skills %}
+    <div><dt>{{ g.group }}</dt><dd>{{ g["items"] | join(", ") }}</dd></div>
+    {% endfor %}
+    <div><dt>{{ t.languages_h3 }}</dt><dd>{{ site.languages | join(", ") }}</dd></div>
+  </dl>
 </section>
 
-<section class="section" id="kenntnisse">
-  <div class="container">
-    <p class="kicker">{{ t.nav_skills }}</p>
-    <h2>{{ t.skills_h2 }}</h2>
-    <div class="skills-grid">
-      {% for g in site.skills %}
-      <div class="skill"><span class="skill-num">{{ "%02d" | format(loop.index) }}</span><h3>{{ g.group }}</h3><p>{{ g["items"] | join(", ") }}</p></div>
-      {% endfor %}
-      <div class="skill"><span class="skill-num">{{ "%02d" | format(site.skills | length + 1) }}</span><h3>{{ t.languages_h3 }}</h3><p>{{ site.languages | join(", ") }}</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section projects-section" id="projekte">
-  <div class="container">
-    <p class="kicker">{{ t.nav_projects }}</p>
-    <h2>{{ t.projects_h2 }}</h2>
+<section class="row container" id="projekte">
+  <h2>{{ t.nav_projects }}</h2>
+  <div class="body">
     <p class="section-lead">{{ t.projects_lead }}</p>
 
-    <article class="thesis-card" id="masterarbeit">
-      <div class="thesis-text">
-        <p class="project-meta">{{ t.thesis_meta }}</p>
-        <h3><a href="projects/{{ thesis.slug }}/">{{ thesis.title }}</a></h3>
-        <p>{{ thesis.summary }}</p>
-        <dl class="facts">
-          <div><dt>{{ t.fact_cases }}</dt><dd>{{ thesis.metric.value }}</dd></div>
-          <div><dt>{{ t.fact_measured }}</dt><dd>{{ t.fact_measured_val }}</dd></div>
-          <div><dt>{{ t.fact_supervision }}</dt><dd>Prof. Dr. Marek Opuszko</dd></div>
-        </dl>
-        <a class="project-link" href="projects/{{ thesis.slug }}/">{{ t.thesis_link }}</a>
-      </div>
-      <section class="testcase" aria-labelledby="testcase-head">
-        <div class="testcase-head">
+    <article class="thesis" id="masterarbeit">
+      <p class="meta">{{ t.thesis_meta | replace(" · ", ", ") }}</p>
+      <h3><a href="projects/{{ thesis.slug }}/">{{ thesis.title }}</a></h3>
+      <p>{{ thesis.summary }}</p>
+      <p class="facts">{{ t.fact_cases }}: {{ thesis.metric.value }}. {{ t.fact_measured }}: {{ t.fact_measured_val }}. {{ t.fact_supervision }}: Prof. Dr. Marek Opuszko.</p>
+      <figure class="specimen" aria-labelledby="testcase-head">
+        <div class="specimen-head">
           <h4 id="testcase-head">{{ t.testcase_h }}</h4>
           <div class="toggle" role="group" aria-label="{{ t.toggle_label }}">
             <button type="button" data-lang="de" aria-pressed="true">Schema DE</button>
             <button type="button" data-lang="en" aria-pressed="false">Schema EN</button>
           </div>
         </div>
-        <small>{{ t.query_label }}</small>
+        <p class="spec-label">{{ t.query_label }}</p>
         <p class="query">„Zeig mir Laufschuhe unter 100 €“</p>
-        <small>{{ t.desc_label }}</small>
+        <p class="spec-label">{{ t.desc_label }}</p>
         <pre id="schema-desc" aria-live="polite"><span class="k">search_products</span>: "Sucht Produkte im Katalog nach Kategorie und Preis."</pre>
-        <small>{{ t.expected_call }}</small>
+        <p class="spec-label">{{ t.expected_call }}</p>
 <pre><span class="k">search_products</span>(
   <span class="k">category</span>=<mark>"running_shoes"</mark>,
   <span class="k">max_price</span>=<mark>100</mark>
 )</pre>
-        <p class="testcase-foot">{{ t.testcase_foot }}</p>
-      </section>
+        <figcaption>{{ t.testcase_foot }}</figcaption>
+      </figure>
+      <p><a href="projects/{{ thesis.slug }}/">{{ t.thesis_link | replace(" →", "") }}</a></p>
     </article>
 
-    <div class="project-grid">
+    <ol class="entries">
       {% for p in featured[1:] %}
-      <article class="project-card">
-        {{ banner(p) }}
-        <div class="project-body">
-          <p class="project-meta">{{ p.category_label }}{% if p.badge %} · {{ p.badge | replace(" · ", ", ") }}{% endif %}</p>
-          <h3>{{ p.title }}</h3>
-          <p>{{ p.summary }}</p>
-          {% if p.metric %}<p class="project-metric"><b>{{ p.metric.value }}</b> {{ p.metric.label }}</p>{% endif %}
-          <div class="tags">{% for t in p.tags[:3] %}<span>{{ t }}</span>{% endfor %}</div>
-          <p class="project-links">
-            <a href="projects/{{ p.slug }}/">{{ t.case_study }}</a>
-            {% for l in p.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
-            {% if p.internal %}<span>{{ t.internal }}</span>{% endif %}
-          </p>
-        </div>
-      </article>
+      <li class="entry">
+        <p class="meta">{{ p.category_label }}{% if p.badge %}, {{ p.badge | replace(" · ", ", ") }}{% endif %}</p>
+        <h3><a href="projects/{{ p.slug }}/">{{ p.title }}</a></h3>
+        <p>{{ p.summary }}</p>
+        {% if p.metric %}<p class="metric"><strong>{{ p.metric.value }}</strong> {{ p.metric.label }}</p>{% endif %}
+        <p class="links">
+          <a href="projects/{{ p.slug }}/">{{ t.case_study }}</a>
+          {% for l in p.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
+          {% if p.internal %}<span>{{ t.internal }}</span>{% endif %}
+        </p>
+      </li>
       {% endfor %}
-    </div>
+    </ol>
 
-    <div class="more-projects">
+    <div class="more" id="weitere">
       <div class="more-head">
         <h3>{{ t.more_projects | replace("{n}", rest | length) }}</h3>
         <div class="filters" role="group" aria-label="{{ t.filter_label }}">
           <button type="button" class="filter" data-filter="all" aria-pressed="true">{{ t.filter_all }}</button>
           {% for key, label in categories.items() %}{% set n = rest | selectattr("category", "equalto", key) | list | length %}{% if n %}
-          <button type="button" class="filter" data-filter="{{ key }}" aria-pressed="false">{{ label }} <span>{{ n }}</span></button>
+          <button type="button" class="filter" data-filter="{{ key }}" aria-pressed="false">{{ label }} ({{ n }})</button>
           {% endif %}{% endfor %}
         </div>
       </div>
-      <ul class="mini-grid" id="project-list">
+      <ul class="compact" id="project-list">
         {% for p in rest %}
         <li data-cat="{{ p.category }}">
-          <p class="project-meta">{{ p.category_label }}</p>
           <h4>{% if p.links %}<a href="{{ p.links[0].url }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h4>
-          <p>{{ p.summary }}</p>
-          {% if p.metric %}<p class="mini-metric"><b>{{ p.metric.value }}</b> {{ p.metric.label }}</p>{% endif %}
-          <p class="stack">{{ p.tags | join(" · ") }}{% if not p.links %} · <em>{{ p.note or t.uni_project }}</em>{% endif %}</p>
+          <p>{{ p.summary }}{% if p.metric %} <strong>{{ p.metric.value }}</strong> {{ p.metric.label }}.{% endif %}</p>
+          <p class="stack">{{ p.tags | join(", ") }}{% if not p.links %}. {{ p.note or t.uni_project }}{% endif %}</p>
         </li>
         {% endfor %}
       </ul>
-      <button type="button" class="button outline show-all" id="show-all" hidden>{{ t.show_all | replace("{n}", rest | length) }}</button>
+      <button type="button" class="textbutton" id="show-all" hidden>{{ t.show_all | replace("{n}", rest | length) }}</button>
     </div>
 
     <div class="lab" id="playground">
       <h3>{{ t.lab_h }}</h3>
-      <ul>
+      <ul class="compact">
         {% for l in site.lab %}
-        <li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.title | replace(" – ", ": ") }}</a><p>{{ l.desc | replace("1–2", t.one_or_two) }}{% if l.lang %}{{ t.ui_english }}{% endif %}</p><div class="tags">{% for t in l.tags %}<span>{{ t }}</span>{% endfor %}</div></li>
+        <li><h4><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.title | replace(" – ", ": ") }}</a></h4><p>{{ l.desc | replace("1–2", t.one_or_two) }}{% if l.lang %}{{ t.ui_english }}{% endif %}</p><p class="stack">{{ l.tags | join(", ") }}</p></li>
         {% endfor %}
       </ul>
     </div>
   </div>
 </section>
 
-<section class="section" id="werdegang">
-  <div class="container">
-    <p class="kicker">{{ t.nav_career }}</p>
-    <h2>{{ t.career_h2 }}</h2>
-    <p class="section-sub">{{ t.career_sub | replace("{y}", timeline.years[0]) }}</p>
+<section class="row container" id="werdegang">
+  <h2>{{ t.nav_career }}</h2>
+  <div class="body">
+    <p class="section-lead">{{ t.career_sub | replace("{y}", timeline.years[0]) }}</p>
     <div class="ruler-scroll">
       <div class="ruler" style="--t:{{ timeline.total }};--now:{{ timeline.now }}" role="img"
            aria-label="{{ t.ruler_label | replace("{y}", timeline.years[0]) }}">
@@ -182,58 +138,51 @@
     </div>
     <p class="legend" aria-hidden="true"><span><i></i>{{ t.legend_dev }}</span><span><i class="qa"></i>{{ t.legend_qa }}</span><span><i class="cur"></i>{{ t.legend_now }}</span></p>
 
-    <div class="timeline">
+    <ol class="cv">
       {% for e in site.experience if e.story %}
-      <article>
-        <p class="date">{{ e.period | replace(" – ", t.until) }}<br><span>{{ e.place }}</span></p>
+      <li>
+        <p class="when">{{ e.period | replace(" – ", t.until) }}<br>{{ e.place }}</p>
         <div>
           <h3>{{ e.role }}</h3>
-          <p class="company">{{ e.company }}{% if e.area %} · {{ e.area }}{% endif %}</p>
-          <p class="story">{{ e.story }}</p>
+          <p class="where">{{ e.company }}{% if e.area %}, {{ e.area }}{% endif %}</p>
+          <p>{{ e.story }}</p>
         </div>
-      </article>
+      </li>
       {% endfor %}
-    </div>
+    </ol>
     <h3 class="earlier-head">{{ t.earlier }}</h3>
-    <ul class="earlier">
+    <ol class="cv cv-short">
       {% for e in site.experience if not e.story %}
-      <li><span class="date">{{ e.period | replace(" – ", t.until) }}</span><span><b>{{ e.role }}</b>, {{ e.company }}, {{ e.place }}{% if e.summary %}<br><small>{{ e.summary }}</small>{% endif %}</span></li>
+      <li><p class="when">{{ e.period | replace(" – ", t.until) }}</p><p><b>{{ e.role }}</b>, {{ e.company }}, {{ e.place }}{% if e.summary %}. <span class="muted">{{ e.summary }}</span>{% endif %}</p></li>
       {% endfor %}
-    </ul>
-    <p class="study-note">{{ site.study_note }}</p>
+    </ol>
+    <p class="note">{{ site.study_note }}</p>
   </div>
 </section>
 
-<section class="section soft" id="ausbildung">
-  <div class="container">
-    <p class="kicker">{{ t.nav_education }}</p>
-    <h2>{{ t.education_h2 }}</h2>
-    <div class="education-grid">
-      <div class="degrees">
+<section class="row container" id="ausbildung">
+  <h2>{{ t.nav_education }}</h2>
+  <div class="body">
+    <ol class="cv">
       {% for e in site.education %}
-      <div class="education-card"><p class="date">{{ e.period }}</p><h3>{{ e.degree }}</h3><p>{{ e.school }}</p></div>
+      <li><p class="when">{{ e.period }}</p><div><h3>{{ e.degree }}</h3><p class="where">{{ e.school }}</p></div></li>
       {% endfor %}
-      </div>
-      <div class="education-card"><p class="date">{{ t.certificates }}</p><ul class="cert-list">{% for c in site.certifications %}<li>{{ c.name | replace(" · ", ", ") }} <span>{{ c.issuer }}, {{ c.year }}</span></li>{% endfor %}</ul></div>
-    </div>
+    </ol>
+    <h3 class="earlier-head">{{ t.certificates }}</h3>
+    <ol class="cv cv-short">
+      {% for c in site.certifications %}
+      <li><p class="when">{{ c.year }}</p><p>{{ c.name | replace(" · ", ", ") }}, <span class="muted">{{ c.issuer }}</span></p></li>
+      {% endfor %}
+    </ol>
   </div>
 </section>
 
-<section class="section" id="kontakt">
-  <div class="container">
-    <div class="contact-panel">
-      <div>
-        <p class="kicker">{{ t.nav_contact }}</p>
-        <h2>{{ t.contact_h2 }}</h2>
-        <p>{{ t.contact_p }}</p>
-        <p class="contact-email"><a href="mailto:{{ person.email }}">{{ person.email }}</a></p>
-      </div>
-      <div class="contact-buttons">
-        <a class="button primary" href="mailto:{{ person.email }}">{{ t.email }}</a>
-        <a class="button secondary" href="{{ person.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="button secondary" href="{{ person.github }}" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
+<section class="row container" id="kontakt">
+  <h2>{{ t.nav_contact }}</h2>
+  <div class="body prose">
+    <p class="tagline">{{ t.contact_h2 }}</p>
+    <p>{{ t.contact_p }}</p>
+    <p class="contact-line"><a href="mailto:{{ person.email }}">{{ person.email }}</a> <a href="{{ person.linkedin }}" target="_blank" rel="noopener">LinkedIn</a> <a href="{{ person.github }}" target="_blank" rel="noopener">GitHub</a></p>
   </div>
 </section>
 {% endblock %}

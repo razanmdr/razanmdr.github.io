@@ -11,20 +11,21 @@
   <meta property="og:url" content="{{ site.base_url }}/{% if lang != 'de' %}{{ lang }}/{% endif %}{{ page }}">
   <meta property="og:locale" content="{{ {'de': 'de_DE', 'en': 'en_US'}[lang] }}">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#102a43">
+  <meta name="theme-color" content="#ffffff">
   {% for a in alternates %}
   <link rel="alternate" hreflang="{{ a.lang }}" href="{{ site.base_url }}{{ a.href }}">
   {% endfor %}
   <link rel="alternate" hreflang="x-default" href="{{ site.base_url }}{{ alternates[0].href }}">
+  <link rel="preload" href="{{ root }}static/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ root }}static/css/style.css?v={{ asset_v }}">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23102a43'/><text x='50' y='66' font-size='46' font-family='sans-serif' font-weight='800' fill='%2347d4c0' text-anchor='middle'>DR</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='0' fill='%23ffffff'/><text x='50' y='66' font-size='46' font-family='Georgia,serif' font-weight='700' fill='%23111111' text-anchor='middle'>DR</text></svg>">
   <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body>
   <a class="skip-link" href="#main">{{ t.skip }}</a>
   <header class="site-header">
     <div class="container nav-wrap">
-      <a class="brand" href="{{ home }}" aria-label="{{ person.name }}, {{ t.home }}"><span class="brand-mark">DR</span><span><span class="brand-first">{{ person.name.rsplit(" ", 2)[0] }} </span>{{ person.name.split(" ", 1)[1] if person.name.count(" ") >= 2 else person.name }}</span></a>
+      <a class="brand" href="{{ home }}" aria-label="{{ person.name }}, {{ t.home }}"><span><span class="brand-first">{{ person.name.rsplit(" ", 2)[0] }} </span>{{ person.name.split(" ", 1)[1] if person.name.count(" ") >= 2 else person.name }}</span></a>
       <div class="lang-switch" role="group" aria-label="{{ t.lang_label }}">
         {% for a in alternates %}
         <a href="{{ a.href }}" hreflang="{{ a.lang }}" lang="{{ a.lang }}" title="{{ a.name }}"{% if a.lang == lang %} aria-current="true"{% endif %}>{{ a.label }}</a>
